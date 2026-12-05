@@ -726,19 +726,26 @@
       font-size: 14px
     }
 
-    .liability-remember {
+    .liability-accepted[hidden] {
+      display: none
+    }
+
+    .liability-accepted {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      font-size: 14px;
+      gap: 7px;
+      margin-top: 10px;
+      color: #ffffff;
+      font-size: 11px;
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer
     }
 
-    .liability-remember input {
+    .liability-accepted input {
       flex: 0 0 auto;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       margin: 2px 0 0;
       accent-color: var(--turquoise)
     }
@@ -788,12 +795,6 @@
       color: inherit;
       font-size: 11px;
       text-decoration: underline
-    }
-
-    .liability-storage-note {
-      margin: 4px 0 0 27px;
-      color: var(--muted);
-      font-size: 12px
     }
 
     #criteria-info-dialog {
@@ -854,6 +855,37 @@
     .toast.info {
       background: #fff7e6;
       color: #745a11
+    }
+
+    .toast.danger {
+      background: #c62828;
+      color: #fff
+    }
+
+    .toast.has-countdown {
+      position: relative;
+      overflow: hidden
+    }
+
+    .toast-timer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, .85);
+      transform-origin: left;
+      animation: toast-countdown linear forwards
+    }
+
+    @keyframes toast-countdown {
+      from {
+        transform: scaleX(1)
+      }
+
+      to {
+        transform: scaleX(0)
+      }
     }
 
     .search-fields {
@@ -2249,8 +2281,6 @@
         <p>Mevzuatın izin verdiği ölçüde, veri sorumlusu kullanımdan doğan zararlardan sorumlu tutulamaz. Ağır kusur ve kasıt hâlleri bu sınırlamanın dışındadır.</p>
         <p>Devam ederek <button type="button" class="link-button" data-legal-open="terms-dialog">Kullanım Koşulları</button> ve <button type="button" class="link-button" data-legal-open="privacy-dialog">Aydınlatma Metni</button>'ni okuduğunuzu ve kabul ettiğinizi beyan edersiniz.</p>
       </div>
-      <label class="liability-remember"><input id="liability-remember" type="checkbox"> Bu cihazda tekrar gösterme</label>
-      <p class="liability-storage-note">Tercihiniz yalnızca bu tarayıcıda saklanır. Metin güncellenirse onay yeniden istenir.</p>
       <p class="notice" id="liability-error" role="alert" hidden=""></p>
       <div class="form-actions bulk-confirm-actions">
         <button class="btn btn-ghost" id="liability-decline" type="button">Kabul Etmiyorum / Çıkış</button>
@@ -2314,6 +2344,7 @@
       
       <div class="aside-foot">PERSONEL VERİ PLATFORMU<br>Bordro Bilgi Sistemi <br> Şef Hüseyin GÜNAY
         <div class="legal-links"><button class="legal-link" type="button" data-legal-open="terms-dialog">Kullanım koşulları</button><button class="legal-link" type="button" data-legal-open="privacy-dialog">Aydınlatma metni</button></div>
+        <label class="liability-accepted" id="liability-accepted" hidden=""><input id="liability-accepted-input" type="checkbox"> Kullanıcı tarafından kabul edilmiştir.</label>
       </div>
     </aside>
     <main>
@@ -2398,7 +2429,7 @@ Bölge Tazminatı kapsamında değil</div>
                     <option value="yes">Evet</option>
                     <option value="no">Hayır</option>
                   </select></label>
-                <label class="field compact-field union-rate-field" id="union-rate-field"><span>Sendika Aidat<br>Oranı (‰)</span><input id="search-deduction-union" type="text" inputmode="decimal" title="Sendika tüzüğündeki binde aidat oranı (ör. 5 = ‰5); yalnızca sendika üyesi seçiliyse kullanılır"></label>
+                <label class="field compact-field union-rate-field" id="union-rate-field"><span>Sendika Aidat<br>Oranı (‰)</span><input id="search-deduction-union" type="text" inputmode="numeric" title="Sendika tüzüğündeki binde aidat oranı (ör. 5 = ‰5); yalnızca sendika üyesi seçiliyse kullanılır"></label>
                 <label class="field family-field" id="retirement-indicator-field" hidden=""><span>Emekliye Esas<br>Ek Gösterge <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-indicator" title="Dönem ve görev geçmişinize uygun bordro veya SGK kaydındaki değeri seçiniz" disabled="" class="placeholder-option">
                     <option value="" selected="">Seçiniz</option>
                     <option value="0">0</option><option value="450">450</option><option value="500">500</option><option value="600">600</option><option value="650">650</option><option value="800">800</option><option value="850">850</option><option value="900">900</option><option value="950">950</option>
@@ -2513,7 +2544,7 @@ Bölge Tazminatı kapsamında değil</div>
                   </div>
                   <div class="search-fields search-group-fields">
                     <label class="field">Önceki Kümülatif Gelir Vergisi Matrahı<input id="search-deduction-tax-base" type="text" inputmode="decimal" title="Sorgulanan ay hariç, yıl içindeki önceki gelir vergisi matrahlarının toplamı"></label>
-                    <label class="field">Bes Oranı Giriniz.<input id="search-deduction-bes" type="text" inputmode="decimal"></label>
+                    <label class="field">Bes Oranı Giriniz.<input id="search-deduction-bes" type="text" inputmode="numeric"></label>
                     <label class="field">Nafaka Kesintisi Giriniz.<input id="search-deduction-alimony" type="text" inputmode="decimal"></label>
                     <label class="field">İcra Kesintisi Giriniz.<input id="search-deduction-enforcement" type="text" inputmode="decimal"></label>
                   </div>
@@ -2686,13 +2717,15 @@ Bölge Tazminatı kapsamında değil</div>
           <section class="card">
             <div class="card-head">
               <div>
-                <h3 id="bulk-heading">— yılı kayıtları</h3>
+                <h3 id="bulk-heading">Puan kayıtları</h3>
                 <p>Boş bırakılan alanlar mevcut puanı korur.</p>
               </div><button class="btn btn-primary" id="bulk-save" type="button">Tüm değişiklikleri kaydet</button>
             </div>
             <div class="card-body">
-              <div class="table-toolbar"><button class="btn btn-ghost btn-small" id="bulk-clear-filters" type="button">Filtreleri temizle</button><span class="count-label" id="bulk-visible">0 kayıt</span></div>
-              <div class="table-wrap" id="bulk-table-wrap"><div class="empty">Bu yıl için kayıt bulunamadı.</div></div>
+              <div class="table-toolbar"><button class="btn btn-ghost btn-small" id="bulk-clear-filters" type="button">Filtreleri temizle</button><span class="count-label" id="bulk-visible"></span></div>
+              <div class="table-wrap" id="bulk-table-wrap">
+                <div class="empty">Kayıtları görüntülemek için yıl seçin.</div>
+              </div>
             </div>
           </section>
         </section>
@@ -2763,7 +2796,9 @@ Bölge Tazminatı kapsamında değil</div>
             </div>
             <div class="card-body">
               <div class="table-toolbar"><button class="btn btn-ghost btn-small" id="score-clear-filters" type="button">Filtreleri temizle</button><span class="count-label" id="score-visible"></span></div>
-              <div class="table-wrap" id="score-table-wrap"><div class="empty">Yıl seçerek kayıtları listeleyin.</div></div>
+              <div class="table-wrap" id="score-table-wrap">
+                <div class="empty">Yıl seçerek kayıtları listeleyin.</div>
+              </div>
             </div>
           </section>
         </section>
@@ -2979,7 +3014,7 @@ Bölge Tazminatı kapsamında değil</div>
     let data = null;
     let searchLocation = { province: "50", district: "1543" };
     const $ = id => document.getElementById(id);
-    function notify(message, type = "ok") { let stack = document.getElementById("toast-stack"); if (!stack) { stack = document.createElement("div"); stack.id = "toast-stack"; stack.className = "toast-stack"; stack.setAttribute("role", "status"); stack.setAttribute("aria-live", "polite"); document.body.append(stack); } const toast = document.createElement("div"); toast.className = "toast " + type; toast.textContent = message; stack.append(toast); setTimeout(() => toast.remove(), type === "error" ? 6000 : 4000); }
+    function notify(message, type = "ok", { duration = type === "error" ? 6000 : 4000, countdown = false } = {}) { let stack = document.getElementById("toast-stack"); if (!stack) { stack = document.createElement("div"); stack.id = "toast-stack"; stack.className = "toast-stack"; stack.setAttribute("role", "status"); stack.setAttribute("aria-live", "polite"); document.body.append(stack); } const toast = document.createElement("div"); toast.className = "toast " + type; toast.textContent = message; if (countdown) { const timer = document.createElement("span"); timer.className = "toast-timer"; timer.style.animationDuration = duration + "ms"; toast.classList.add("has-countdown"); toast.append(timer); } stack.append(toast); setTimeout(() => toast.remove(), duration); }
     function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
     function compareTr(a, b) { return String(a).localeCompare(String(b), "tr", { numeric: true, sensitivity: "base" }); }
     function years() { return [...new Set(data.records.map(r => Number(r.yil)).filter(Number.isInteger))].sort((a, b) => a - b); }
@@ -3203,7 +3238,8 @@ Bölge Tazminatı kapsamında değil</div>
       setValue("search-retirement-increase", "no");
       setValue("search-language-1", "");
       setValue("search-kefalet", "no");
-      ["search-deduction-tax-base", "search-deduction-bes", "search-deduction-alimony", "search-deduction-enforcement"].forEach(id => { $(id).value = "0,00"; });
+      ["search-deduction-tax-base", "search-deduction-alimony", "search-deduction-enforcement"].forEach(id => { $(id).value = "0,00"; });
+      $("search-deduction-bes").value = "0";
       if (Number($("search-disabled-older").value) > 3) notify("72 ay üzeri engelli çocuk sayısı, test için seçilen çocuk sayısını aşıyor; lütfen düzeltin.", "error");
       else notify("Test için emekliye esas ek gösterge 2800 seçildi; gerçek değer için bordro veya SGK kaydınızı kontrol edin.", "info");
     });
@@ -3705,7 +3741,7 @@ Bölge Tazminatı kapsamında değil</div>
         if (is5434) addSgkKesinti(sgkEntries[0]);
         employerEntries.forEach(([label, rate, formula, amount]) => addKesinti([label, rate, formula], centsOf(amount), "oran veya matrah doğrulanmalı"));
         sgkEntries.slice(is5434 ? 1 : 0).forEach(addSgkKesinti);
-        addKesinti(["BES Kesintisi", "%" + String(deductions.besPercent).replace(".", ","), (is5434 ? "Emekli keseneği" : "PEK") + " matrahı × BES oranı"], baseCents == null ? null : Math.round(baseCents * deductions.besPercent / 100), "eksik veya geçersiz matrah");
+        addKesinti(["BES Kesintisi", "%" + String(deductions.besPercent).replace(".", ","), (is5434 ? "Emekli keseneği" : "PEK") + " matrahı × BES oranı; kuruş kısmı atılır"], baseCents == null ? null : Math.floor(baseCents * deductions.besPercent / 10000) * 100, "eksik veya geçersiz matrah");
         if (criteria.unionMember === "yes") addKesinti(["Sendika Aidatı", deductions.unionRatePerMille == null ? "Girilmedi" : "‰" + String(deductions.unionRatePerMille).replace(".", ","), "Damga vergisine tabi brüt gelir × girilen binde değer ÷ 1.000 (4688 md. 25)"], unionDuesCents, "tüzük oranı girilmeli");
         addKesinti(["Nafaka Kesintisi", "Tutar", "Girilen aylık nafaka tutarı"], deductions.alimonyCents, "");
         addKesinti(["İcra Kesintisi", "Tutar", "Girilen aylık icra tutarı"], deductions.enforcementCents, "");
@@ -3770,8 +3806,8 @@ Bölge Tazminatı kapsamında değil</div>
       try {
         deductions = {
           taxBaseCents: moneyCents("search-deduction-tax-base", "Önceki kümülatif gelir vergisi matrahı"),
-          besPercent: rateValue("search-deduction-bes", "BES oranı"),
-          unionRatePerMille: unionMember === "yes" && $("search-deduction-union").value.trim() !== "" ? rateValue("search-deduction-union", "Sendika aidat oranı", 1000) : null,
+          besPercent: rateValue("search-deduction-bes", "BES oranı", 100, true),
+          unionRatePerMille: unionMember === "yes" && $("search-deduction-union").value.trim() !== "" ? rateValue("search-deduction-union", "Sendika aidat oranı", 1000, true) : null,
           alimonyCents: moneyCents("search-deduction-alimony", "Nafaka kesintisi"),
           enforcementCents: moneyCents("search-deduction-enforcement", "İcra kesintisi")
         };
@@ -4463,8 +4499,24 @@ Bölge Tazminatı kapsamında değil</div>
     function renderConfigs() { if (!data) return; renderTaxTables(); const coeffs = (data.configs.katsayi_verileri || []).slice().sort((a, b) => b.baslangic.localeCompare(a.baslangic)); $("coefficient-table").innerHTML = tableMarkup(["Dönem başlangıcı", "Aylık katsayı", "Yan ödeme", "Taban aylık", "Brüt asgari ücret", "Net asgari ücret", "İlave Ek Ödeme Puanı"], coeffs.map(c => "<tr><td>" + escapeHtml(c.baslangic) + "</td><td>" + escapeHtml(c.aylik_katsayi) + "</td><td>" + escapeHtml(c.yan_odeme) + "</td><td>" + escapeHtml(c.taban_aylik) + "</td><td>" + escapeHtml(formatCurrency(c.brut_asgari_ucret)) + "</td><td>" + escapeHtml(formatCurrency(c.net_asgari_ucret)) + "</td><td>" + escapeHtml(annualPoint(c.baslangic.slice(0, 4)) ?? "Puan tanımlı değil") + "</td></tr>")); const rates = data.configs.gosterge_oranlari_666 || []; $("rate-table").innerHTML = tableMarkup(["Yıl", "Ünvan", "Ücret göstergesi · Puan 1", "Tazminat göstergesi · Puan 2"], rates.slice().sort((a, b) => b.yil - a.yil || compareTr(a.unvan, b.unvan)).map(x => "<tr><td>" + x.yil + "</td><td>" + escapeHtml(x.unvan) + "</td><td>" + escapeHtml(x.ucret_orani_1_tl) + "</td><td>" + escapeHtml(x.tazminat_orani_2_tl) + "</td></tr>")); const points = data.configs.unvan_taban_aylik_puanlari || []; $("base-point-table").innerHTML = tableMarkup(["Yıl", "Ünvan", "Taban aylık puanı"], points.slice().sort((a, b) => b.yil - a.yil).map(x => "<tr><td>" + x.yil + "</td><td>" + escapeHtml(x.unvan) + "</td><td>" + escapeHtml(x.puan) + "</td></tr>")); const bonuses = data.configs.toplu_sozlesme_ikramiyesi || []; $("collective-bonus-table").innerHTML = tableMarkup(["Yıl", "İkramiye Puanı"], bonuses.slice().sort((a, b) => b.yil - a.yil).map(x => "<tr><td>" + x.yil + "</td><td>" + escapeHtml(x.puan) + "</td></tr>")); }
     function formatCurrency(value) { const n = Number(value); return Number.isFinite(n) ? new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + " TL." : String(value ?? "—"); }
     function parseDecimal(value, label) { const raw = String(value).trim(); if (!/^\d{1,3}(?:\.\d{3}){1,3},\d{1,10}$/.test(raw) && !/^\d{1,12}(?:[.,]\d{1,10})?$/.test(raw)) throw new Error(label + " geçerli bir sayı olmalıdır."); return raw.includes(",") && raw.includes(".") ? raw.replace(/\./g, "").replace(",", ".") : raw.replace(",", "."); }
-    function moneyCents(id, label) { const raw = $(id).value.trim(); return raw === "" ? 0 : Math.round(Number(parseDecimal(raw, label)) * 100); }
-    function rateValue(id, label, maximum = 100) { const raw = $(id).value.trim(); if (raw === "") return 0; const value = Number(parseDecimal(raw, label)); if (!(value >= 0 && value <= maximum)) throw new Error(label + " 0 ile " + maximum + " arasında olmalıdır."); return value; }
+    // Son ayırıcıdan sonraki 1-2 rakam ondalık, 3 rakam ise binlik grubu sayılır.
+    function normalizeMoneyText(raw) {
+      const text = String(raw).trim();
+      if (text === "") return "";
+      const lastSeparator = Math.max(text.lastIndexOf("."), text.lastIndexOf(","));
+      let integerText = text, decimals = "00";
+      if (lastSeparator !== -1) {
+        const tail = text.slice(lastSeparator + 1);
+        if (tail.length > 3) return null;
+        if (tail.length !== 3) { integerText = text.slice(0, lastSeparator); decimals = (tail + "00").slice(0, 2); }
+      }
+      if (integerText !== "" && !/^\d+$/.test(integerText) && !/^\d{1,3}([.,]\d{3})+$/.test(integerText)) return null;
+      const digits = (integerText.replace(/[.,]/g, "") || "0").replace(/^0+(?=\d)/, "");
+      if (digits.length > 12) return null;
+      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + decimals;
+    }
+    function moneyCents(id, label) { const text = normalizeMoneyText($(id).value); if (text === null) throw new Error(label + " geçerli bir tutar olmalıdır. Örnek: 1.234,56"); return text === "" ? 0 : Math.round(Number(parseDecimal(text, label)) * 100); }
+    function rateValue(id, label, maximum = 100, integerOnly = false) { const raw = $(id).value.trim(); if (raw === "") return 0; if (integerOnly && !/^\d+$/.test(raw)) throw new Error(label + " yalnızca tam sayı olmalıdır."); const value = Number(parseDecimal(raw, label)); if (!(value >= 0 && value <= maximum)) throw new Error(label + " 0 ile " + maximum + " arasında olmalıdır."); return value; }
     function selectExemptionYear(year) {
       const select = $("exemption-year");
       if ([...select.options].some(option => option.value === String(year))) {
@@ -4613,9 +4665,7 @@ Bölge Tazminatı kapsamında değil</div>
       outputDocument.querySelector(".app").classList.add("sidebar-collapsed");
       outputDocument.querySelector(".app").setAttribute("inert", "");
       outputDocument.querySelector("#liability-dialog").removeAttribute("open");
-      const outputLiabilityRemember = outputDocument.querySelector("#liability-remember");
-      outputLiabilityRemember.checked = false;
-      outputLiabilityRemember.removeAttribute("checked");
+      outputDocument.querySelector("#liability-accepted").setAttribute("hidden", "");
       const outputLiabilityError = outputDocument.querySelector("#liability-error");
       outputLiabilityError.hidden = true;
       outputLiabilityError.textContent = "";
@@ -4687,6 +4737,35 @@ Bölge Tazminatı kapsamında değil</div>
       };
     }
 
+    const selectAllOnClickTypes = new Set(["text", "search", "tel", "url", "email", "password", "number"]);
+    document.addEventListener("click", event => {
+      const field = event.target;
+      const selectable = field instanceof HTMLTextAreaElement || (field instanceof HTMLInputElement && selectAllOnClickTypes.has(field.type));
+      if (selectable && !field.disabled && field.selectionStart === field.selectionEnd) field.select();
+    });
+    ["search-deduction-bes", "search-deduction-union"].forEach(id => $(id).addEventListener("input", event => {
+      const digitsOnly = event.target.value.replace(/\D/g, "");
+      if (digitsOnly === event.target.value) return;
+      event.target.value = digitsOnly;
+      notify("Bu alana yalnızca tam sayı girilebilir.", "danger", { duration: 5000, countdown: true });
+    }));
+    [["search-deduction-tax-base", "Önceki kümülatif gelir vergisi matrahı"], ["search-deduction-alimony", "Nafaka kesintisi"], ["search-deduction-enforcement", "İcra kesintisi"]].forEach(([id, label]) => {
+      const field = $(id);
+      field.addEventListener("input", () => {
+        const allowed = field.value.replace(/[^\d.,]/g, "");
+        const trailing = allowed.match(/[.,](\d*)$/);
+        const limited = trailing && trailing[1].length > 3 ? allowed.slice(0, -(trailing[1].length - 3)) : allowed;
+        if (limited === field.value) return;
+        const removedChars = allowed !== field.value;
+        field.value = limited;
+        if (removedChars) notify("Bu alana yalnızca rakam, . veya , girilebilir.", "danger", { duration: 5000, countdown: true });
+      });
+      field.addEventListener("change", () => {
+        const normalized = normalizeMoneyText(field.value);
+        if (normalized === null) notify(label + " için geçerli bir tutar girin. Örnek: 1.234,56", "error");
+        else field.value = normalized;
+      });
+    });
     $("export-public-site").addEventListener("click", () => {
       try {
         const { html, recordCount } = buildPublicSiteOutput();
@@ -4806,9 +4885,20 @@ Bölge Tazminatı kapsamında değil</div>
     const liabilityStorageKey = "bordroBilgiSistemi.liabilityConsent.v1";
     const liabilityDialog = $("liability-dialog");
     const liabilityError = $("liability-error");
+    function rememberLiabilityConsent() {
+      try {
+        localStorage.setItem(liabilityStorageKey, JSON.stringify({ version: liabilityVersion, acceptedAt: new Date().toISOString() }));
+        return true;
+      } catch (error) {
+        console.error(error);
+        return false;
+      }
+    }
     function startAfterLiabilityConsent() {
       if (liabilityDialog.open) liabilityDialog.close();
       document.querySelector(".app").removeAttribute("inert");
+      $("liability-accepted").hidden = false;
+      $("liability-accepted-input").checked = true;
       initialize();
     }
     liabilityDialog.addEventListener("cancel", event => event.preventDefault());
@@ -4816,20 +4906,7 @@ Bölge Tazminatı kapsamında değil</div>
       setSidebarOpen(false, false);
       $(button.dataset.legalOpen).showModal();
     }));
-    $("liability-accept").addEventListener("click", () => {
-      if ($("liability-remember").checked) {
-        try {
-          localStorage.setItem(liabilityStorageKey, JSON.stringify({ version: liabilityVersion, acceptedAt: new Date().toISOString() }));
-        } catch (error) {
-          console.error(error);
-          liabilityError.textContent = "Tercihiniz kaydedilemedi. Tarayıcı ayarlarınızı kontrol edin veya tekrar gösterme seçeneğini kaldırıp devam edin.";
-          liabilityError.hidden = false;
-          return;
-        }
-      }
-      startAfterLiabilityConsent();
-    });
-    $("liability-decline").addEventListener("click", () => {
+    function closeLiabilityPage() {
       try {
         window.close();
         window.location.replace("about:blank");
@@ -4838,22 +4915,28 @@ Bölge Tazminatı kapsamında değil</div>
         liabilityError.textContent = "Pencere otomatik kapatılamadı. Lütfen bu sekmeyi kapatın.";
         liabilityError.hidden = false;
       }
+    }
+    $("liability-accept").addEventListener("click", () => {
+      if (!rememberLiabilityConsent()) notify("Onayınız bu tarayıcıya kaydedilemedi; bir sonraki açılışta yeniden sorulacak.", "error");
+      startAfterLiabilityConsent();
     });
-    let savedLiabilityConsent = null;
+    $("liability-decline").addEventListener("click", closeLiabilityPage);
+    $("liability-accepted-input").addEventListener("change", event => {
+      if (event.target.checked) return;
+      try {
+        localStorage.removeItem(liabilityStorageKey);
+      } catch (error) {
+        console.error(error);
+      }
+      closeLiabilityPage();
+    });
+    let storedLiabilityConsent = null;
     try {
-      savedLiabilityConsent = localStorage.getItem(liabilityStorageKey);
+      storedLiabilityConsent = JSON.parse(localStorage.getItem(liabilityStorageKey));
     } catch (error) {
       console.error(error);
-      liabilityError.textContent = "Tarayıcının yerel depolamasına erişilemiyor. Tekrar gösterme tercihiniz kaydedilemeyebilir.";
-      liabilityError.hidden = false;
     }
-    let liabilityRemembered = false;
-    try {
-      liabilityRemembered = JSON.parse(savedLiabilityConsent).version === liabilityVersion;
-    } catch (error) {
-      liabilityRemembered = false;
-    }
-    if (liabilityRemembered) startAfterLiabilityConsent();
+    if (storedLiabilityConsent?.version === liabilityVersion) startAfterLiabilityConsent();
     else liabilityDialog.showModal();
   </script>
 
