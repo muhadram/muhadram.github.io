@@ -1287,9 +1287,8 @@
         max-width: 100%
       }
 
-      .search-group:nth-child(2) .search-group-fields > #retirement-indicator-field,
-      .search-group:nth-child(2) .search-group-fields > #retirement-increase-field {
-        grid-column: span 2;
+      .search-group:nth-child(2) .search-group-fields > #retirement-indicator-field {
+        grid-column: span 1;
         width: auto;
         min-width: 0
       }
@@ -1476,6 +1475,10 @@
       width: 110px
     }
 
+    .union-field > span:first-child {
+      white-space: nowrap
+    }
+
     .search-fields.search-group-fields .service-years-field {
       flex-basis: 155px;
       width: 155px
@@ -1520,10 +1523,34 @@
       min-width: 0
     }
 
-    .search-fields.search-group-fields #retirement-indicator-field,
-    .search-fields.search-group-fields #retirement-increase-field {
+    .search-fields.search-group-fields #retirement-indicator-field {
       flex: 0 1 160px;
       width: 160px
+    }
+
+    #old-payment-fields {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+      gap: 8px
+    }
+
+    #old-payment-fields[hidden] {
+      display: none
+    }
+
+    #old-payment-fields > .field {
+      min-width: 0
+    }
+
+    #old-payment-fields .field > span {
+      font-size: 12px;
+      line-height: 15px
+    }
+
+    #old-payment-fields .field input,
+    #old-payment-fields .field select {
+      width: 100%;
+      min-width: 0
     }
 
     .search-group[aria-labelledby="search-group-service"] .search-group-fields {
@@ -2378,7 +2405,7 @@
               <div class="search-location-group">
                 <div class="search-location-controls">
                   <label class="field location-field"><span>İl <span class="required-mark" aria-hidden="true">*</span></span><select id="search-province" required="" style="--option-width: 196px;"><option value="">İl seçiniz</option><option value="1">ADANA</option><option value="2">ADIYAMAN</option><option value="3">AFYONKARAHİSAR</option><option value="4">AĞRI</option><option value="5">AMASYA</option><option value="6">ANKARA</option><option value="7">ANTALYA</option><option value="8">ARTVİN</option><option value="9">AYDIN</option><option value="10">BALIKESİR</option><option value="11">BİLECİK</option><option value="12">BİNGÖL</option><option value="13">BİTLİS</option><option value="14">BOLU</option><option value="15">BURDUR</option><option value="16">BURSA</option><option value="17">ÇANAKKALE</option><option value="18">ÇANKIRI</option><option value="19">ÇORUM</option><option value="20">DENİZLİ</option><option value="21">DİYARBAKIR</option><option value="22">EDİRNE</option><option value="23">ELAZIĞ</option><option value="24">ERZİNCAN</option><option value="25">ERZURUM</option><option value="26">ESKİŞEHİR</option><option value="27">GAZİANTEP</option><option value="28">GİRESUN</option><option value="29">GÜMÜŞHANE</option><option value="30">HAKKARİ</option><option value="31">HATAY</option><option value="32">ISPARTA</option><option value="33">MERSİN</option><option value="34">İSTANBUL</option><option value="35">İZMİR</option><option value="36">KARS</option><option value="37">KASTAMONU</option><option value="38">KAYSERİ</option><option value="39">KIRKLARELİ</option><option value="40">KIRŞEHİR</option><option value="41">KOCAELİ</option><option value="42">KONYA</option><option value="43">KÜTAHYA</option><option value="44">MALATYA</option><option value="45">MANİSA</option><option value="46">KAHRAMANMARAŞ</option><option value="47">MARDİN</option><option value="48">MUĞLA</option><option value="49">MUŞ</option><option value="50">NEVŞEHİR</option><option value="51">NİĞDE</option><option value="52">ORDU</option><option value="53">RİZE</option><option value="54">SAKARYA</option><option value="55">SAMSUN</option><option value="56">SİİRT</option><option value="57">SİNOP</option><option value="58">SİVAS</option><option value="59">TEKİRDAĞ</option><option value="60">TOKAT</option><option value="61">TRABZON</option><option value="62">TUNCELİ</option><option value="63">ŞANLIURFA</option><option value="64">UŞAK</option><option value="65">VAN</option><option value="66">YOZGAT</option><option value="67">ZONGULDAK</option><option value="68">AKSARAY</option><option value="69">BAYBURT</option><option value="70">KARAMAN</option><option value="71">KIRIKKALE</option><option value="72">BATMAN</option><option value="73">ŞIRNAK</option><option value="74">BARTIN</option><option value="75">ARDAHAN</option><option value="76">IĞDIR</option><option value="77">YALOVA</option><option value="78">KARABÜK</option><option value="79">KİLİS</option><option value="80">OSMANİYE</option><option value="81">DÜZCE</option></select></label>
-                  <label class="field location-field"><span>İlçe <span class="required-mark" aria-hidden="true">*</span></span><select id="search-district" required="" style="--option-width: 147px;"><option value="">İlçe seçiniz</option><option value="1749" data-group="1">ACIGÖL</option><option value="1155" data-group="">AVANOS</option><option value="1274" data-group="">DERİNKUYU</option><option value="1367" data-group="">GÜLŞEHİR</option><option value="1374" data-group="">HACIBEKTAŞ</option><option value="1485" data-group="1">KOZAKLI</option><option value="1543" data-group="">MERKEZ</option><option value="1707" data-group="">ÜRGÜP</option></select></label>
+                  <label class="field location-field"><span>İlçe <span class="required-mark" aria-hidden="true">*</span></span><select id="search-district" required="" style="--option-width: 147px;" class=""><option value="">İlçe seçiniz</option><option value="1749" data-group="1">ACIGÖL</option><option value="1155" data-group="">AVANOS</option><option value="1274" data-group="">DERİNKUYU</option><option value="1367" data-group="">GÜLŞEHİR</option><option value="1374" data-group="">HACIBEKTAŞ</option><option value="1485" data-group="1">KOZAKLI</option><option value="1543" data-group="">MERKEZ</option><option value="1707" data-group="">ÜRGÜP</option></select></label>
                 </div>
                 <div id="region-summary" class="notice" data-covered="false">NEVŞEHİR / MERKEZ
 Bölge Tazminatı kapsamında değil</div>
@@ -2392,18 +2419,23 @@ Bölge Tazminatı kapsamında değil</div>
                     <div><h4 id="search-group-period">Yıl, Ay ve Emeklilik Statüsü</h4><p>Sorgunun Temel Bilgileri</p></div>
                   </div>
                   <div class="search-fields search-group-fields">
-                <label class="field compact-field year-field"><span>Yıl <span class="required-mark" aria-hidden="true">*</span></span><select id="search-year" required="" class="placeholder-option"><option value="">Yıl seçiniz</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select></label>
-                <label class="field period-field"><span>Ay <span class="required-mark" aria-hidden="true">*</span></span><select id="search-month" required="" style="--option-width: 105px;" class="placeholder-option">
+                <label class="field compact-field year-field"><span>Yıl <span class="required-mark" aria-hidden="true">*</span></span><select id="search-year" required="" class=""><option value="">Yıl seçiniz</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select></label>
+                <label class="field period-field"><span>Ay <span class="required-mark" aria-hidden="true">*</span></span><select id="search-month" required="" style="--option-width: 105px;" class="">
                     <option value="" selected="">Ay seçiniz</option>
                     <option value="01">Ocak</option><option value="02">Şubat</option><option value="03">Mart</option><option value="04">Nisan</option><option value="05">Mayıs</option><option value="06">Haziran</option>
                     <option value="07">Temmuz</option><option value="08">Ağustos</option><option value="09">Eylül</option><option value="10">Ekim</option><option value="11">Kasım</option><option value="12">Aralık</option>
                   </select></label>
-                <label class="field family-field retirement-field"><span>Emeklilik<br>Statüsü <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-law" required="" class="placeholder-option">
+                <label class="field family-field retirement-field"><span>Emeklilik<br>Statüsü <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-law" required="" class="">
                     <option value="" selected="">Seçiniz</option>
                     <option value="5434">5434</option>
                     <option value="5510">5510</option>
                   </select></label>
-                <label class="field family-field service-years-field"><span>Kıdeme Esas<br>Hizmet Yılı <span class="required-mark" aria-hidden="true">*</span></span><select id="search-service-years" required="" class="placeholder-option"><option value="">Hizmet yılı seçiniz</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25 yıl ve üzeri</option></select></label>
+                <label class="field family-field service-years-field"><span>Kıdeme Esas<br>Hizmet Yılı <span class="required-mark" aria-hidden="true">*</span></span><select id="search-service-years" required="" class=""><option value="">Hizmet yılı seçiniz</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25 yıl ve üzeri</option></select></label>
+                <label class="field family-field" id="retirement-increase-field" hidden=""><span>%100 Artış<br>Var mı? <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-increase" title="5434 için %100 artış uygulanıp uygulanmadığını seçiniz" class="" disabled="">
+                    <option value="" selected="">Seçiniz</option>
+                    <option value="no">Hayır</option>
+                    <option value="yes">Evet</option>
+                  </select></label>
                   </div>
                 </section>
                 <section class="search-group" aria-labelledby="search-group-position">
@@ -2413,34 +2445,33 @@ Bölge Tazminatı kapsamında değil</div>
                   </div>
                   <div class="search-fields search-group-fields">
                 <div class="position-primary-fields">
-                <label class="field title-field"><span>Ünvan <span class="required-mark" aria-hidden="true">*</span></span><select id="search-title" required="" style="--option-width: 364px; --compact-option-width: 307px;" class="placeholder-option" disabled=""><option value="">Ünvan seçiniz</option><option value="AŞÇI">AŞÇI</option><option value="AYNİYAT SAYMANI">AYNİYAT SAYMANI</option><option value="BAŞ İMAM HATİP">BAŞ İMAM HATİP</option><option value="BAŞ MÜEZZİN">BAŞ MÜEZZİN</option><option value="BAŞVAİZ">BAŞVAİZ</option><option value="BAŞVAİZ - AİLE VE DİNİ REHBERLİK BÜROSU">BAŞVAİZ - AİLE VE DİNİ REHBERLİK BÜROSU</option><option value="BAŞVAİZ - BAŞKANLIK">BAŞVAİZ - BAŞKANLIK</option><option value="BEKÇİ">BEKÇİ</option><option value="CEZAEVİ VAİZİ">CEZAEVİ VAİZİ</option><option value="DİN HİZMETLERİ UZMANI">DİN HİZMETLERİ UZMANI</option><option value="DİNİ YÜKSEK İHTİSAS MERKEZİ MÜDÜRÜ">DİNİ YÜKSEK İHTİSAS MERKEZİ MÜDÜRÜ</option><option value="EĞİTİM MERKEZİ MÜDÜRÜ">EĞİTİM MERKEZİ MÜDÜRÜ</option><option value="EĞİTİM UZMANI">EĞİTİM UZMANI</option><option value="HİZMETLİ">HİZMETLİ</option><option value="HİZMETLİ (Ş)">HİZMETLİ (Ş)</option><option value="HİZMETLİ (Ş) (5-15)">HİZMETLİ (Ş) (5-15)</option><option value="İL MÜFTÜ YARDIMCISI">İL MÜFTÜ YARDIMCISI</option><option value="İL MÜFTÜSÜ">İL MÜFTÜSÜ</option><option value="İL MÜFTÜSÜ (ANKARA-İSTANBUL-İZMİR)">İL MÜFTÜSÜ (ANKARA-İSTANBUL-İZMİR)</option><option value="İL MÜFTÜSÜ (BÜYÜKŞEHİR)">İL MÜFTÜSÜ (BÜYÜKŞEHİR)</option><option value="İLÇE MÜFTÜSÜ">İLÇE MÜFTÜSÜ</option><option value="İMAM HATİP">İMAM HATİP</option><option value="KALORİFERCİ">KALORİFERCİ</option><option value="KORUMA VE GÜVENLİK GÖREVLİSİ (Silahsız)">KORUMA VE GÜVENLİK GÖREVLİSİ (Silahsız)</option><option value="KURAN KURSU BAŞ ÖĞRETİCİSİ">KURAN KURSU BAŞ ÖĞRETİCİSİ</option><option value="KURAN KURSU MÜDÜRÜ">KURAN KURSU MÜDÜRÜ</option><option value="KURAN KURSU ÖĞRETİCİSİ">KURAN KURSU ÖĞRETİCİSİ</option><option value="KURAN KURSU UZMAN ÖĞRETİCİSİ">KURAN KURSU UZMAN ÖĞRETİCİSİ</option><option value="MEMUR">MEMUR</option><option value="MEMUR (Ş) (5-15)">MEMUR (Ş) (5-15)</option><option value="MURAKIP">MURAKIP</option><option value="MUTEMET">MUTEMET</option><option value="MÜEZZİN KAYYIM">MÜEZZİN KAYYIM</option><option value="ÖĞRETMEN">ÖĞRETMEN</option><option value="ŞEF">ŞEF</option><option value="ŞEF - DIGER">ŞEF - DIGER</option><option value="ŞOFÖR">ŞOFÖR</option><option value="ŞUBE MÜDÜRÜ">ŞUBE MÜDÜRÜ</option><option value="ŞUBE MÜDÜRÜ - Din Hizmetleri ve Eğitimi">ŞUBE MÜDÜRÜ - Din Hizmetleri ve Eğitimi</option><option value="ŞUBE MÜDÜRÜ - Hac ve Umre Hizmetleri">ŞUBE MÜDÜRÜ - Hac ve Umre Hizmetleri</option><option value="ŞUBE MÜDÜRÜ - Personel ve İdari Mali İşler">ŞUBE MÜDÜRÜ - Personel ve İdari Mali İşler</option><option value="TEBERRUKAT SAYMANI">TEBERRUKAT SAYMANI</option><option value="TEKNİKER">TEKNİKER</option><option value="TEKNİSYEN">TEKNİSYEN</option><option value="UZMAN İMAM HATİP">UZMAN İMAM HATİP</option><option value="UZMAN ÖĞRETMEN">UZMAN ÖĞRETMEN</option><option value="UZMAN VAİZ">UZMAN VAİZ</option><option value="UZMAN VAİZ - AİLE VE DİNİ REHBERLİK BÜROSU">UZMAN VAİZ - AİLE VE DİNİ REHBERLİK BÜROSU</option><option value="UZMAN VAİZ - BAŞKANLIK">UZMAN VAİZ - BAŞKANLIK</option><option value="VAİZ">VAİZ</option><option value="VAİZ - AİLE VE DİNİ REHBERLİK BÜROSU">VAİZ - AİLE VE DİNİ REHBERLİK BÜROSU</option><option value="VAİZ - BAŞKANLIK">VAİZ - BAŞKANLIK</option><option value="VEKİL İMAM HATİP">VEKİL İMAM HATİP</option><option value="VEKİL MÜEZZİN KAYYIM">VEKİL MÜEZZİN KAYYIM</option><option value="VERİ HAZIRLAMA VE KONTROL İŞLETMENİ">VERİ HAZIRLAMA VE KONTROL İŞLETMENİ</option></select></label>
+                <label class="field title-field"><span>Ünvan <span class="required-mark" aria-hidden="true">*</span></span><select id="search-title" required="" style="--option-width: 364px; --compact-option-width: 307px;" class=""><option value="">Ünvan seçiniz</option><option value="AŞÇI">AŞÇI</option><option value="AYNİYAT SAYMANI">AYNİYAT SAYMANI</option><option value="BAŞ İMAM HATİP">BAŞ İMAM HATİP</option><option value="BAŞ MÜEZZİN">BAŞ MÜEZZİN</option><option value="BAŞVAİZ">BAŞVAİZ</option><option value="BAŞVAİZ - AİLE VE DİNİ REHBERLİK BÜROSU">BAŞVAİZ - AİLE VE DİNİ REHBERLİK BÜROSU</option><option value="BAŞVAİZ - BAŞKANLIK">BAŞVAİZ - BAŞKANLIK</option><option value="BEKÇİ">BEKÇİ</option><option value="CEZAEVİ VAİZİ">CEZAEVİ VAİZİ</option><option value="DİN HİZMETLERİ UZMANI">DİN HİZMETLERİ UZMANI</option><option value="DİNİ YÜKSEK İHTİSAS MERKEZİ MÜDÜRÜ">DİNİ YÜKSEK İHTİSAS MERKEZİ MÜDÜRÜ</option><option value="EĞİTİM MERKEZİ MÜDÜRÜ">EĞİTİM MERKEZİ MÜDÜRÜ</option><option value="EĞİTİM UZMANI">EĞİTİM UZMANI</option><option value="HİZMETLİ">HİZMETLİ</option><option value="HİZMETLİ (Ş)">HİZMETLİ (Ş)</option><option value="HİZMETLİ (Ş) (5-15)">HİZMETLİ (Ş) (5-15)</option><option value="İL MÜFTÜ YARDIMCISI">İL MÜFTÜ YARDIMCISI</option><option value="İL MÜFTÜSÜ">İL MÜFTÜSÜ</option><option value="İL MÜFTÜSÜ (ANKARA-İSTANBUL-İZMİR)">İL MÜFTÜSÜ (ANKARA-İSTANBUL-İZMİR)</option><option value="İL MÜFTÜSÜ (BÜYÜKŞEHİR)">İL MÜFTÜSÜ (BÜYÜKŞEHİR)</option><option value="İLÇE MÜFTÜSÜ">İLÇE MÜFTÜSÜ</option><option value="İMAM HATİP">İMAM HATİP</option><option value="KALORİFERCİ">KALORİFERCİ</option><option value="KORUMA VE GÜVENLİK GÖREVLİSİ (Silahsız)">KORUMA VE GÜVENLİK GÖREVLİSİ (Silahsız)</option><option value="KURAN KURSU BAŞ ÖĞRETİCİSİ">KURAN KURSU BAŞ ÖĞRETİCİSİ</option><option value="KURAN KURSU MÜDÜRÜ">KURAN KURSU MÜDÜRÜ</option><option value="KURAN KURSU ÖĞRETİCİSİ">KURAN KURSU ÖĞRETİCİSİ</option><option value="KURAN KURSU UZMAN ÖĞRETİCİSİ">KURAN KURSU UZMAN ÖĞRETİCİSİ</option><option value="MEMUR">MEMUR</option><option value="MEMUR (Ş) (5-15)">MEMUR (Ş) (5-15)</option><option value="MURAKIP">MURAKIP</option><option value="MUTEMET">MUTEMET</option><option value="MÜEZZİN KAYYIM">MÜEZZİN KAYYIM</option><option value="ÖĞRETMEN">ÖĞRETMEN</option><option value="ŞEF">ŞEF</option><option value="ŞEF - DIGER">ŞEF - DIGER</option><option value="ŞOFÖR">ŞOFÖR</option><option value="ŞUBE MÜDÜRÜ">ŞUBE MÜDÜRÜ</option><option value="ŞUBE MÜDÜRÜ - Din Hizmetleri ve Eğitimi">ŞUBE MÜDÜRÜ - Din Hizmetleri ve Eğitimi</option><option value="ŞUBE MÜDÜRÜ - Hac ve Umre Hizmetleri">ŞUBE MÜDÜRÜ - Hac ve Umre Hizmetleri</option><option value="ŞUBE MÜDÜRÜ - Personel ve İdari Mali İşler">ŞUBE MÜDÜRÜ - Personel ve İdari Mali İşler</option><option value="TEBERRUKAT SAYMANI">TEBERRUKAT SAYMANI</option><option value="TEKNİKER">TEKNİKER</option><option value="TEKNİSYEN">TEKNİSYEN</option><option value="UZMAN İMAM HATİP">UZMAN İMAM HATİP</option><option value="UZMAN ÖĞRETMEN">UZMAN ÖĞRETMEN</option><option value="UZMAN VAİZ">UZMAN VAİZ</option><option value="UZMAN VAİZ - AİLE VE DİNİ REHBERLİK BÜROSU">UZMAN VAİZ - AİLE VE DİNİ REHBERLİK BÜROSU</option><option value="UZMAN VAİZ - BAŞKANLIK">UZMAN VAİZ - BAŞKANLIK</option><option value="VAİZ">VAİZ</option><option value="VAİZ - AİLE VE DİNİ REHBERLİK BÜROSU">VAİZ - AİLE VE DİNİ REHBERLİK BÜROSU</option><option value="VAİZ - BAŞKANLIK">VAİZ - BAŞKANLIK</option><option value="VEKİL İMAM HATİP">VEKİL İMAM HATİP</option><option value="VEKİL MÜEZZİN KAYYIM">VEKİL MÜEZZİN KAYYIM</option><option value="VERİ HAZIRLAMA VE KONTROL İŞLETMENİ">VERİ HAZIRLAMA VE KONTROL İŞLETMENİ</option></select></label>
                 <label class="field compact-field class-field"><span class="field-title">Hizmet Sınıfı</span><input id="search-class" readonly="" placeholder="—"></label>
-                <label class="field education-field"><span class="field-title">Öğrenim Durumu <span class="required-mark" aria-hidden="true">*</span></span><select id="search-education" required="" style="--option-width: 151px;" class="placeholder-option"><option value="">Öğrenim seçiniz</option><option value="İlahiyat Fakültesi">İlahiyat Fakültesi</option><option value="İlköğretim">İlköğretim</option><option value="İmam Hatip Lisesi">İmam Hatip Lisesi</option><option value="Lise">Lise</option><option value="Meslek Lisesi">Meslek Lisesi</option><option value="Ortaokul">Ortaokul</option><option value="Üniversite">Üniversite</option><option value="Yüksek Okul">Yüksek Okul</option></select></label>
+                <label class="field education-field"><span class="field-title">Öğrenim Durumu <span class="required-mark" aria-hidden="true">*</span></span><select id="search-education" required="" style="--option-width: 151px;" class=""><option value="">Öğrenim seçiniz</option><option value="İlahiyat Fakültesi">İlahiyat Fakültesi</option><option value="İlköğretim">İlköğretim</option><option value="İmam Hatip Lisesi">İmam Hatip Lisesi</option><option value="Lise">Lise</option><option value="Meslek Lisesi">Meslek Lisesi</option><option value="Ortaokul">Ortaokul</option><option value="Üniversite">Üniversite</option><option value="Yüksek Okul">Yüksek Okul</option></select></label>
                 </div>
-                <label class="field compact-field degree-field payment-degree-field"><span>Ödemeye Esas<br>Derece <span class="required-mark" aria-hidden="true">*</span></span><select id="search-degree" required="" class="placeholder-option"><option value="">Seç</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></label>
-                <label class="field compact-field degree-field payment-step-field"><span>Ödemeye Esas<br>Kademe <span class="required-mark" aria-hidden="true">*</span></span><select id="search-step" required="" disabled="" title="Önce derece seçiniz" class="placeholder-option"><option value="">—</option></select></label>
-                <label class="field compact-field degree-field retirement-grade-field"><span>Emekliye Esas<br>Derece <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-degree" required="" class="placeholder-option">
+                <label class="field compact-field degree-field payment-degree-field"><span>Ödemeye Esas<br>Derece <span class="required-mark" aria-hidden="true">*</span></span><select id="search-degree" required="" class=""><option value="">Seç</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></label>
+                <label class="field compact-field degree-field payment-step-field"><span>Ödemeye Esas<br>Kademe <span class="required-mark" aria-hidden="true">*</span></span><select id="search-step" required="" title="" class=""><option value="">Seç</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+                <label class="field compact-field"><span>Ödemeye Esas<br>Ek Gösterge</span><input id="search-payment-indicator" type="text" disabled=""></label>
+                <label class="field compact-field degree-field retirement-grade-field"><span>Emekliye Esas<br>Derece <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-degree" required="" class="">
                     <option value="" selected="">Seç</option>
                     <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option>
                   </select></label>
-                <label class="field compact-field degree-field retirement-step-field"><span>Emekliye Esas<br>Kademe <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-step" required="" disabled="" title="Önce emekliye esas derece seçiniz" class="placeholder-option"><option value="">—</option></select></label>
-                <label class="field family-field union-field"><span>Sendika<br>Üyesi <span class="required-mark" aria-hidden="true">*</span></span><select id="search-union-member" required="" class="placeholder-option">
-                    <option value="" selected="">Seçiniz</option>
-                    <option value="yes">Evet</option>
-                    <option value="no">Hayır</option>
-                  </select></label>
-                <label class="field compact-field union-rate-field" id="union-rate-field"><span>Sendika Aidat<br>Oranı (‰)</span><input id="search-deduction-union" type="text" inputmode="numeric" title="Sendika tüzüğündeki binde aidat oranı (ör. 5 = ‰5); yalnızca sendika üyesi seçiliyse kullanılır"></label>
-                <label class="field family-field" id="retirement-indicator-field" hidden=""><span>Emekliye Esas<br>Ek Gösterge <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-indicator" title="Dönem ve görev geçmişinize uygun bordro veya SGK kaydındaki değeri seçiniz" disabled="" class="placeholder-option">
+                <label class="field compact-field degree-field retirement-step-field"><span>Emekliye Esas<br>Kademe <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-step" required="" title="" class=""><option value="">Seç</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+                <label class="field family-field" id="retirement-indicator-field" hidden=""><span>Emekliye Esas<br>Ek Gösterge <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-indicator" title="Dönem ve görev geçmişinize uygun bordro veya SGK kaydındaki değeri seçiniz" class="" disabled="">
                     <option value="" selected="">Seçiniz</option>
                     <option value="0">0</option><option value="450">450</option><option value="500">500</option><option value="600">600</option><option value="650">650</option><option value="800">800</option><option value="850">850</option><option value="900">900</option><option value="950">950</option>
                     <option value="1100">1100</option><option value="1150">1150</option><option value="1200">1200</option><option value="1250">1250</option><option value="1300">1300</option><option value="1400">1400</option><option value="1450">1450</option><option value="1500">1500</option><option value="1550">1550</option><option value="1600">1600</option><option value="1700">1700</option><option value="1750">1750</option><option value="1800">1800</option><option value="1900">1900</option>
                     <option value="2100">2100</option><option value="2200">2200</option><option value="2300">2300</option><option value="2800">2800</option><option value="2900">2900</option><option value="3000">3000</option><option value="3600">3600</option><option value="4000">4000</option><option value="4200">4200</option><option value="4400">4400</option><option value="4600">4600</option><option value="4800">4800</option><option value="5400">5400</option><option value="5800">5800</option><option value="5900">5900</option><option value="6400">6400</option><option value="7000">7000</option><option value="7600">7600</option><option value="7800">7800</option><option value="8000">8000</option><option value="9000">9000</option>
                   </select></label>
-                <label class="field family-field" id="retirement-increase-field" hidden=""><span>%100 Artış<br>Var mı? <span class="required-mark" aria-hidden="true">*</span></span><select id="search-retirement-increase" title="5434 için %100 artış uygulanıp uygulanmadığını seçiniz" disabled="" class="placeholder-option">
+                <div id="old-payment-fields" class="search-fields search-group-fields" hidden="">
+                  <label class="field compact-field"><span>Eski Ödemeye<br>Esas Derece <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-degree" class="placeholder-option" disabled="">
                     <option value="" selected="">Seçiniz</option>
-                    <option value="no">Hayır</option>
-                    <option value="yes">Evet</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option>
                   </select></label>
+                  <label class="field compact-field"><span>Eski Ödemeye<br>Esas Kademe <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-step" disabled="" title="Önce eski ödemeye esas derece seçiniz" class="placeholder-option"><option value="">Önce derece seçiniz</option></select></label>
+                  <label class="field compact-field"><span>Eski Ödemeye<br>Esas Ek Gösterge <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-indicator" class="placeholder-option" disabled=""><option value="" selected="">Seçiniz</option><option value="0">0</option><option value="450">450</option><option value="500">500</option><option value="600">600</option><option value="650">650</option><option value="800">800</option><option value="850">850</option><option value="900">900</option><option value="950">950</option><option value="1100">1100</option><option value="1150">1150</option><option value="1200">1200</option><option value="1250">1250</option><option value="1300">1300</option><option value="1400">1400</option><option value="1450">1450</option><option value="1500">1500</option><option value="1550">1550</option><option value="1600">1600</option><option value="1700">1700</option><option value="1750">1750</option><option value="1800">1800</option><option value="1900">1900</option><option value="2100">2100</option><option value="2200">2200</option><option value="2300">2300</option><option value="2800">2800</option><option value="2900">2900</option><option value="3000">3000</option><option value="3600">3600</option><option value="4000">4000</option><option value="4200">4200</option><option value="4400">4400</option><option value="4600">4600</option><option value="4800">4800</option><option value="5400">5400</option><option value="5800">5800</option><option value="5900">5900</option><option value="6400">6400</option><option value="7000">7000</option><option value="7600">7600</option><option value="7800">7800</option><option value="8000">8000</option><option value="9000">9000</option></select></label>
+                  <label class="field compact-field"><span>Eski Kıdem<br>Yılı <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-service-years" class="placeholder-option" disabled=""><option value="">Kıdem yılı seçiniz</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25 yıl ve üzeri</option></select></label>
+                </div>
                   </div>
                 </section>
                 <section class="search-group" aria-labelledby="search-group-service">
@@ -2461,10 +2492,6 @@ Bölge Tazminatı kapsamında değil</div>
                     <option value="Hayır" selected="">Hayır</option>
                     <option value="Evet">Evet</option>
                   </select></label>
-                <label class="field compact-field inline-field"><span class="child-age-heading">Kefalet Kesintisi Var mı?<button class="child-age-help" type="button" data-criteria-info="search-kefalet" aria-label="Kefalet kesintisi açıklamasını göster" aria-haspopup="dialog" aria-controls="criteria-info-dialog">i</button></span><select id="search-kefalet">
-                  <option value="no" selected="">Hayır</option>
-                  <option value="yes">Evet</option>
-                </select></label>
                 <label class="field compact-field inline-field"><span class="child-age-heading">Yabancı Dil Tazminatı<button class="child-age-help" type="button" data-criteria-info="search-language-allowance" aria-label="Yabancı dil tazminatı açıklamasını göster" aria-haspopup="dialog" aria-controls="criteria-info-dialog">i</button></span><select id="search-language-1" class="placeholder-option">
                   <option value="" selected="">Yok</option>
                   <option value="kurum_96_100">A 96–100 · kurumca yararlanılıyor</option>
@@ -2475,6 +2502,11 @@ Bölge Tazminatı kapsamında değil</div>
                   <option value="yok_80_89">B 80–89 · kurumca yararlanılmıyor</option>
                   <option value="yok_70_79">C 70–79 · kurumca yararlanılmıyor</option>
                 </select></label>
+                <label class="field family-field union-field"><span>Sendika Üyesi <span class="required-mark" aria-hidden="true">*</span></span><select id="search-union-member" required="" class="">
+                    <option value="" selected="">Seçiniz</option>
+                    <option value="yes">Evet</option>
+                    <option value="no">Hayır</option>
+                  </select></label>
                   </div>
                 </section>
                 <section class="search-group" aria-labelledby="search-group-family">
@@ -2485,15 +2517,15 @@ Bölge Tazminatı kapsamında değil</div>
                   <div class="search-family-panels">
                   <div class="search-family-panel">
                   <div class="search-fields search-group-fields search-family-row">
-                <label class="field family-field"><span>Medeni<br>Durum <span class="required-mark" aria-hidden="true">*</span></span><select id="search-marital-status" required="" class="placeholder-option">
+                <label class="field family-field"><span>Medeni<br>Durum <span class="required-mark" aria-hidden="true">*</span></span><select id="search-marital-status" required="" class="">
                     <option value="" selected="">Seçiniz</option>
                     <option value="evli">Evli</option>
                     <option value="bekar">Bekar</option>
                     <option value="dul">Dul</option>
                   </select></label>
                 <div class="field family-field spouse-field">
-                  <span class="child-age-heading"><label for="search-spouse">Eş<br>Durumu <span class="required-mark" aria-hidden="true">*</span></label><button class="child-age-help" id="spouse-status-open" type="button" aria-label="Eş durumu açıklamasını göster" aria-haspopup="dialog" aria-controls="spouse-status-dialog" disabled="">i</button></span>
-                  <select id="search-spouse" required="" disabled="" title="Önce medeni durumu seçiniz" class="placeholder-option">
+                  <span class="child-age-heading"><label for="search-spouse">Eş<br>Durumu <span class="required-mark" aria-hidden="true">*</span></label><button class="child-age-help" id="spouse-status-open" type="button" aria-label="Eş durumu açıklamasını göster" aria-haspopup="dialog" aria-controls="spouse-status-dialog">i</button></span>
+                  <select id="search-spouse" required="" title="" class="">
                     <option value="">Seçiniz</option>
                     <option value="yes">Eşi Çalışmıyor (Herhangi bir geliri olmayan)</option>
                     <option value="no">Eşi Çalışıyor Çocuk Yardımı Almıyor</option>
@@ -2504,14 +2536,14 @@ Bölge Tazminatı kapsamında değil</div>
                   </div>
                   <div class="search-fields search-group-fields search-family-row">
                 <div class="field family-field child-count-field">
-                  <span class="child-age-heading"><label for="search-children-young">0–72 Ay <br> Çocuk Sayısı</label><button class="child-age-help" id="child-age-open" type="button" aria-label="Çocuğun yaş grubunu hesapla" aria-haspopup="dialog" aria-controls="child-age-dialog" disabled="">?</button></span>
-                  <select id="search-children-young" required="" disabled="" title="Önce medeni durumu seçiniz"><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+                  <span class="child-age-heading"><label for="search-children-young">0–72 Ay <br> Çocuk Sayısı</label><button class="child-age-help" id="child-age-open" type="button" aria-label="Çocuğun yaş grubunu hesapla" aria-haspopup="dialog" aria-controls="child-age-dialog">?</button></span>
+                  <select id="search-children-young" required="" title=""><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
                 </div>
-                <label class="field family-field child-count-field">72 Ay Üzeri <br> Çocuk Sayısı<select id="search-children-older" required="" disabled="" title="Önce medeni durumu seçiniz"><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+                <label class="field family-field child-count-field">72 Ay Üzeri <br> Çocuk Sayısı<select id="search-children-older" required="" title=""><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
                   </div>
                   <div class="search-fields search-group-fields search-family-row search-disabled-row">
-                <label class="field">0–72 Ay <br> Engelli Çocuk<select id="search-disabled-young" disabled="" title="Önce medeni durumu seçiniz"><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-                <label class="field">72 Ay Üzeri <br> Engelli Çocuk<select id="search-disabled-older" disabled="" title="Önce medeni durumu seçiniz"><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+                <label class="field">0–72 Ay <br> Engelli Çocuk<select id="search-disabled-young" title=""><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+                <label class="field">72 Ay Üzeri <br> Engelli Çocuk<select id="search-disabled-older" title=""><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
                   </div>
                   </div>
                   </div>
@@ -2530,9 +2562,9 @@ Bölge Tazminatı kapsamında değil</div>
                     <label class="field">Eş Vergi<br>İndirim Derecesi<select id="search-disability-spouse">
                       <option value="0">Yok</option><option value="1">1. derece</option><option value="2">2. derece</option><option value="3">3. derece</option>
                     </select></label>
-                    <label class="field">Çocuk Vergi<br>İndirimi 1. Derece<select id="search-disability-child-1" disabled="" title="Önce medeni durumu seçiniz"><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-                    <label class="field">Çocuk Vergi<br>İndirimi 2. Derece<select id="search-disability-child-2" disabled="" title="Önce medeni durumu seçiniz"><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-                    <label class="field">Çocuk Vergi<br>İndirimi 3. Derece<select id="search-disability-child-3" disabled="" title="Önce medeni durumu seçiniz"><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+                    <label class="field">Çocuk Vergi<br>İndirimi 1. Derece<select id="search-disability-child-1" title=""><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+                    <label class="field">Çocuk Vergi<br>İndirimi 2. Derece<select id="search-disability-child-2" title=""><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+                    <label class="field">Çocuk Vergi<br>İndirimi 3. Derece<select id="search-disability-child-3" title=""><option value="0" selected="">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
                   </div>
                   </div>
                   </div>
@@ -3092,7 +3124,7 @@ Bölge Tazminatı kapsamında değil</div>
     function syncSearchPlaceholders() { document.querySelectorAll("#search-form select, .search-location-controls select").forEach(select => select.classList.toggle("placeholder-option", select.value === "")); }
     function renderSearchOptions() { const old = { year: $("search-year").value, title: $("search-title").value, education: $("search-education").value, degree: $("search-degree").value }; fillSelect("search-year", years().slice().reverse(), "Yıl seçiniz", old.year); fillSelect("search-title", unique("unvan", $("search-year").value), "Ünvan seçiniz", old.title); fillSelect("search-education", unique("ogrenim", $("search-year").value), "Öğrenim seçiniz", old.education); fillSelect("search-degree", unique("derece", $("search-year").value), "Seç", old.degree); updateSearchStep(); fitSearchOptionWidths(); const provinces = data.provinces.slice().sort((a, b) => Number(a.id) - Number(b.id)); $("search-province").replaceChildren(new Option("İl seçiniz", "")); provinces.forEach(p => $("search-province").add(new Option(p.ad, String(p.id)))); $("search-province").value = searchLocation.province; fitLocationSelect($("search-province")); renderDistrictOptions(searchLocation.district); searchLocation = { province: $("search-province").value, district: $("search-district").value }; updateServiceClass(); syncSearchPlaceholders(); updateRegionSummary(); }
     function renderDistrictOptions(selected = "") { const province = $("search-province").value; const list = data.districts.filter(d => String(d.il_id) === String(province)).sort((a, b) => compareTr(a.ad, b.ad)); fillSelect("search-district", list.map(d => d.id), "İlçe seçiniz", selected); const select = $("search-district"); Array.from(select.options).slice(1).forEach((option, i) => { const district = list[i]; option.textContent = district.ad; option.dataset.group = district.grup ?? ""; }); select.disabled = !province; fitLocationSelect(select); syncSearchPlaceholders(); }
-    function updateServiceClass() { const y = $("search-year").value, t = $("search-title").value; $("search-title").disabled = !y; const found = data.records.find(r => String(r.yil) === y && r.unvan === t); $("search-class").value = found ? found.hizmet_sinifi : ""; }
+    function updateServiceClass() { const y = $("search-year").value, t = $("search-title").value; $("search-title").disabled = !y; const found = data.records.find(r => String(r.yil) === y && r.unvan === t); $("search-class").value = found ? found.hizmet_sinifi : ""; updatePaymentEkGosterge(); }
     function fitSearchSelect(select, values, padding = 64, font = '15px "Segoe UI", Arial, sans-serif', property = "--option-width") { const context = document.createElement("canvas").getContext("2d"); context.font = font; const widest = values.reduce((width, value) => Math.max(width, context.measureText(String(value)).width), 0); select.style.setProperty(property, Math.ceil(widest + padding) + "px"); }
     // Measure with the selected-value font; the smaller placeholder font would clip the longest option.
     function fitEducationSelect() { const select = $("search-education"); select.classList.remove("placeholder-option"); const style = getComputedStyle(select), context = document.createElement("canvas").getContext("2d"); context.font = style.font; const widest = unique("ogrenim").reduce((width, value) => Math.max(width, context.measureText(String(value)).width), 0); select.style.setProperty("--option-width", Math.ceil(widest + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + 28) + "px"); }
@@ -3117,6 +3149,26 @@ Bölge Tazminatı kapsamında değil</div>
       $("retirement-increase-field").hidden = !enabled;
       $("search-retirement-increase").disabled = !enabled;
       $("search-retirement-increase").required = enabled;
+      updateOldPaymentFields();
+    }
+    function updateOldPaymentFields() {
+      const enabled = $("search-retirement-law").value === "5434" && $("search-retirement-increase").value === "yes";
+      $("old-payment-fields").hidden = !enabled;
+      $("search-old-degree").disabled = !enabled;
+      $("search-old-degree").required = enabled;
+      $("search-old-indicator").disabled = !enabled;
+      $("search-old-indicator").required = enabled;
+      $("search-old-service-years").disabled = !enabled;
+      $("search-old-service-years").required = enabled;
+      updateOldPaymentStep();
+    }
+    function updateOldPaymentStep() {
+      const select = $("search-old-step"), indicators = monthlyIndicators[Number($("search-old-degree").value) - 1];
+      const enabled = $("search-retirement-law").value === "5434" && $("search-retirement-increase").value === "yes";
+      fillSelect("search-old-step", indicators ? indicators.map((_, index) => index + 1) : [], indicators ? "Seç" : "Önce derece seçiniz", select.value);
+      select.disabled = !enabled || !indicators;
+      select.required = enabled && Boolean(indicators);
+      select.title = indicators ? "" : "Önce eski ödemeye esas derece seçiniz";
     }
     function updateSearchStep() {
       const select = $("search-step"), indicators = monthlyIndicators[Number($("search-degree").value) - 1];
@@ -3124,9 +3176,13 @@ Bölge Tazminatı kapsamında değil</div>
       select.disabled = !indicators;
       select.title = indicators ? "" : "Önce derece seçiniz";
       syncRetirementFromPayment();
+      updatePaymentEkGosterge();
     }
+    $("search-old-indicator").replaceChildren(...Array.from($("search-retirement-indicator").options, option => option.cloneNode(true)));
     fillSelect("search-service-years", Array.from({ length: 26 }, (_, year) => year), "Hizmet yılı seçiniz");
     $("search-service-years").options[26].textContent = "25 yıl ve üzeri";
+    fillSelect("search-old-service-years", Array.from({ length: 26 }, (_, year) => year), "Kıdem yılı seçiniz");
+    $("search-old-service-years").options[26].textContent = "25 yıl ve üzeri";
     ["search-children-young", "search-children-older", "search-disabled-young", "search-disabled-older", "search-disability-child-1", "search-disability-child-2", "search-disability-child-3"].forEach(id => {
       $(id).replaceChildren(...Array.from({ length: 11 }, (_, count) => new Option(String(count), String(count), count === 0, count === 0)));
     });
@@ -3136,6 +3192,10 @@ Bölge Tazminatı kapsamında değil</div>
     $("search-retirement-degree").addEventListener("change", () => { retirementDegreeEdited = true; updateRetirementStep(); });
     $("search-retirement-step").addEventListener("change", () => { retirementStepEdited = true; });
     $("search-retirement-law").addEventListener("change", updateRetirementIndicatorField);
+    $("search-retirement-increase").addEventListener("change", updateOldPaymentFields);
+    $("search-old-degree").addEventListener("change", updateOldPaymentStep);
+    $("search-education").addEventListener("change", updatePaymentEkGosterge);
+    $("search-career-track").addEventListener("change", updatePaymentEkGosterge);
     ["search-year", "search-title", "search-education", "search-degree", "search-step", "search-retirement-degree", "search-retirement-step", "search-retirement-law"].forEach(id => {
       $(id).addEventListener("change", () => { $("search-retirement-indicator").value = ""; });
     });
@@ -3179,11 +3239,8 @@ Bölge Tazminatı kapsamında değil</div>
     syncChildFields();
     $("search-spouse").addEventListener("change", syncSpouseStatusHelp);
     $("spouse-status-open").addEventListener("click", showSpouseStatusHelp);
-    function syncUnionRateField() { const union = $("search-union-member").value; $("search-deduction-union").value = union === "yes" ? "5" : union === "no" ? "0" : ""; }
-    $("search-union-member").addEventListener("change", syncUnionRateField);
     const criteriaInfo = {
       "search-language-allowance": ["Yabancı Dil Tazminatı", "375 sayılı KHK md. 2 kapsamında, yabancı dil seviyesini belgeleyen personele aylıklarına ek olarak ödenen tazminattır. Seviye, YDS veya e-YDS puanına göre belirlenir: A (90–100), B (80–89), C (70–79). 70 ve üzeri puan C düzeyidir.\n\nGösterge değerleri (kurumca yararlanılan dil): A 96–100 için 1300, A 90–95 için 1000, B 80–89 için 700, C 70–79 için 400.\nGösterge değerleri (kurumca yararlanılmayan dil): A 90–100 için 850, B 80–89 için 600, C 70–79 için 350.\n\nTutar, gösterge × memur aylık katsayısı ile hesaplanır.\n\nVergi durumu: Dil tazminatından damga vergisi dışında vergi ve kesinti yapılmaz. Gelir vergisi, SGK ve BES matrahına dahil edilmez; yalnızca damga vergisi matrahına eklenir.\n\nNot: Gösterge değerleri kaynaklar arasında farklılık gösterdiğinden güncel Cumhurbaşkanı kararı ve gösterge tablosu ile karşılaştırılmalıdır. Yabancı dil belgesinin geçerlilik süresi 5 yıldır."],
-      "search-kefalet": ["Kefalet Kesintisi", "2489 sayılı Kefalet Kanunu kapsamında para, menkul kıymet veya ayniyat alıp veren, saklayan ve idare eden personelden (sayman, veznedar, tahsildar, ambar memuru gibi) kefalet aidatı kesilir. Bu seçenek yalnızca bu görevlerden birinde bulunan personel için 'Evet' yapılmalıdır.\n\nAylık aidat: 100 gösterge × memur aylık katsayısı. Kuruş kısmı aşağı yuvarlanır. Aidat her ay maaştan kesilir ve gelir vergisi matrahından düşülmez.\n\nNikah memuru yalnızca nikah işlemi yapıyorsa, para veya ayniyat ile işlem yapmadığı sürece kefalete tabi değildir.\n\nGiriş aidatı (1500 gösterge × katsayı, dört eşit taksit) bu hesaba dahil edilmemiştir.\n\nDayanak: 2489 sayılı Kefalet Kanunu; İçişleri Bakanlığı kefalet genelgesi."],
       "search-group-family": ["Eş Yardımı Göstergesi", "Eş yardımı göstergesi, menfaat karşılığı çalışmayan eş için aile yardımında kullanılan gösterge rakamıdır. Bu rakam 2.134'ten 2.273'e yükseltilmiştir.\n\nDayanak: 2020–2021 yıllarını kapsayan 5. Dönem Toplu Sözleşme süreci; 28.08.2019 tarihli Kamu Görevlileri Hakem Kurulu Kararı. Artış Ocak 2020'den itibaren bordrolara yansıtılmıştır."],
       "search-group-disability": ["Engelli Çocuk Yardımı (%50 Artırım)", "En az %40 oranında engelli olan çocuklar ile Çocuklar İçin Özel Gereksinim Değerlendirmesi Yönetmeliği 3 sayılı tabloya göre bu orana denk özel gereksinimi bulunan çocuklar için aile (çocuk) yardımı %50 artırımlı ödenir.\n\nYürürlük: 1 Ocak 2018 tarihinden itibaren, 4. Dönem Toplu Sözleşme (2018–2019) ile yenilik olarak uygulanmaya başlanmıştır. Aynı kural 5. Dönem Hakem Kurulu Kararında da yer almaktadır (md. 39).\n\n2026–2027 dönemi: 8. Dönem Kamu Görevlileri Hakem Kurulu Kararı ile artırım oranı %60'a yükseltilmiştir (1 Ocak 2026'dan itibaren; md. 39)."],
       "search-career-track": ["Kariyer Ataması", "Öğrenim durumu yüksek okul, üniversite veya ilahiyat fakültesi olan ve kariyer ataması yapılan personel için seçilir. Bu durumda ödemeye esas ek gösterge, derecesine göre kariyer ek göstergesi ile belirlenir. Koruma yalnızca kariyer dışındaki göreve ilk atamanın 1–4. derece kadrolarına yapılması halinde uygulanır.\n\nÖrnek: <strong>2023 ÖNCESİ</strong> 8. derece <strong>İLAHİYAT FAKÜLTESİ MEZUNU</strong> Din Hizmetleri sınıfındaki imam-hatip veya <strong>2023 SONRASI</strong> <strong>YÜKSEKOKUL MEZUNU</strong> Din Hizmetleri sınıfındaki imam-hatip unvanlı personel, ilk atamasını 1–4. derece bir Genel İdare Hizmetleri kadrosuna (örneğin VHKİ, 4. derece) yaparsa; ek göstergesi, kazanılmış hak aylık derecesi olan 8. dereceye karşılık gelen ek göstergeden düşük olamaz.\n\nDin Hizmetleri sınıfı imam-hatip (yükseköğrenim mezunu) ek göstergeleri: 8. derece 1400, 7. derece 1500, 6. derece 1700, 5. derece 1800, 4. derece 2100, 3. derece 2200, 2. derece 3000, 1. derece 3600.\n\nGenel İdare Hizmetleri (i) bendi VHKİ (yükseköğrenim mezunu) 1–4. derece ek göstergeleri: 1. derece 2800, 2. derece 2200, 3. derece 1700, 4. derece 1400.\n\nNot: Lise mezunu memurlar 657 sayılı Kanun md. 36/A cetveline göre normal şartlarda en fazla 3. dereceye kadar yükselebilir. 1. ve 2. derece rakamları, öğrenim eksikliğini giderip özel yükselme sınavında başarılı olanlar için geçerlidir (md. 36/B). Ayrıca Din Hizmetleri sınıfından GİHS VHKİ kadrosuna geçen personelin kazanılmış ek gösterge hakları 657 sayılı Kanun md. 43/B hükümlerine göre korunabilmektedir.\n\nBu örnekte 8. derece kazanılmış hak değeri (1400) ile VHKİ 4. derece değeri (1400) eşit olduğundan koruma ek gösterge tutarını artırmaz; koruma, yeni kadronun değeri kazanılmış hak değerinin altında kaldığında devreye girer.\n\nEk gösterge, ilgilinin bulunduğu sınıf ve görev sürdükçe uygulanır; terfi bakımından kazanılmış hak sayılmaz.\n\nTablo değerleri 15 Ocak 2023 sonrası I sayılı cetvel değerleridir; 2023 öncesi kazanılmış hak için hangi değerin esas alınacağı ayrıca kontrol edilmelidir.\n\nDayanak: 657 sayılı Kanun md. 43/B, md. 239 (I sayılı cetvel; hukukegitim.com metni) ve 148 Seri No.lu Genel Tebliğ."],
@@ -3237,7 +3294,6 @@ Bölge Tazminatı kapsamında değil</div>
       setValue("search-children-older", "3");
       setValue("search-retirement-increase", "no");
       setValue("search-language-1", "");
-      setValue("search-kefalet", "no");
       ["search-deduction-tax-base", "search-deduction-alimony", "search-deduction-enforcement"].forEach(id => { $(id).value = "0,00"; });
       $("search-deduction-bes").value = "0";
       if (Number($("search-disabled-older").value) > 3) notify("72 ay üzeri engelli çocuk sayısı, test için seçilen çocuk sayısını aşıyor; lütfen düzeltin.", "error");
@@ -3412,6 +3468,21 @@ Bölge Tazminatı kapsamında değil</div>
     function selectedRegionCompensation(record) { const district = data.districts.find(item => String(item.id) === $("search-district").value); return district?.grup ? regionCompensation(Number(district.grup), record.hizmet_sinifi, record.derece, record.unvan) : "0,00 TL."; }
     function refreshLocationCompensation() { if ($("page-scores").classList.contains("active")) renderScores(); if ($("page-bulk").classList.contains("active")) renderBulk(); }
     function regionCompensation(group, serviceClass, degree, title) { if (group == null || group === "") return "0,00 TL."; const n = Number.parseInt(degree, 10), range = n >= 1 && n <= 4 ? "1-4" : n >= 5 && n <= 15 ? "5-15" : null; if (!range || group < 1 || group > 10) return "0,00 TL."; const cls = String(serviceClass).trim().toLocaleUpperCase("tr"), name = String(title).trim().toLocaleUpperCase("tr"); const managers = ["İL MÜFTÜSÜ", "İL MÜFTÜ YARDIMCISI", "İLÇE MÜFTÜSÜ", "ŞUBE MÜDÜRÜ"]; const manager = { "1-4": { 5: 1120, 6: 1560, 7: 1620, 8: 1715, 9: 1810, 10: 1900 }, "5-15": { 5: 890, 6: 1330, 7: 1370, 8: 1410, 9: 1460, 10: 1585 } }; let cents; if (cls === "GİH" && managers.includes(name) && manager[range][group] != null) cents = manager[range][group]; else { const rates = { GİH: { "1-4": [125, 205, 270, 335, 470, 610, 670, 765, 860, 950], "5-15": [70, 95, 125, 165, 240, 380, 420, 460, 510, 635] }, DH: { "1-4": [85, 165, 230, 270, 400, 610, 670, 765, 860, 950], "5-15": [70, 125, 180, 230, 270, 420, 500, 575, 620, 765] }, TH: { "1-4": [125, 205, 270, 335, 480, 610, 670, 765, 860, 1050], "5-15": [80, 120, 160, 225, 320, 490, 560, 625, 715, 895] }, YH: { "5-15": [58, 58, 58, 58, 58, 58, 58, 58, 58, 58] } }; cents = rates[cls]?.[range]?.[group - 1] ?? 0; } return Math.floor(cents / 100) + "," + String(cents % 100).padStart(2, "0") + " TL."; }
+    const careerTrackMap = { "1": 3600, "2": 3000, "3": 2200, "4": 2100, "5": 1800, "6": 1700, "7": 1500, "8": 1400 };
+    const careerTrackTitles = ["yüksek okul", "üniversite", "ilahiyat fakültesi"];
+    function updatePaymentEkGosterge() {
+      const year = $("search-year").value, title = $("search-title").value, education = $("search-education").value;
+      const degree = $("search-degree").value, serviceClass = $("search-class").value;
+      const record = data.records.find(item =>
+        String(item.yil) === year && item.unvan === title && item.ogrenim === education &&
+        item.derece === degree && item.hizmet_sinifi === serviceClass
+      );
+      let indicator = record?.ek_gosterge;
+      if (record && $("search-career-track").value === "Evet" && careerTrackTitles.includes(record.ogrenim.toLocaleLowerCase("tr-TR"))) {
+        indicator = careerTrackMap[String(record.derece)] || indicator;
+      }
+      $("search-payment-indicator").value = indicator == null ? "" : String(indicator);
+    }
     function searchResults(criteria) {
       return data.records.filter(r =>
         String(r.yil) === criteria.year &&
@@ -3477,8 +3548,6 @@ Bölge Tazminatı kapsamında değil</div>
         container.innerHTML = '<div class="empty">Bu kriterlerle eşleşen kayıt bulunamadı.</div>';
         return;
       }
-      const careerTrackMap = { "1": 3600, "2": 3000, "3": 2200, "4": 2100, "5": 1800, "6": 1700, "7": 1500, "8": 1400 };
-      const careerTrackTitles = ["yüksek okul", "üniversite", "ilahiyat fakültesi"];
       rows.forEach(row => {
         const isMufti = muftiTitles.includes(row.unvan);
         const rate = data.configs.gosterge_oranlari_666.find(x => Number(x.yil) === Number(row.yil) && x.unvan === row.unvan);
@@ -3525,7 +3594,7 @@ Bölge Tazminatı kapsamında değil</div>
           ["İş Riski", row.is_riski, "yan_odeme", 1],
           ["Eleman Temininde Güçlük", teminGuclugu, "yan_odeme", 1]
         ];
-        if (criteria?.financialAllowance === "Evet") entries.push(["Mali Sorumluluk Zammı", 575, "yan_odeme", 1]);
+        if (criteria?.financialAllowance === "Evet") entries.push(["Mali Sorumluluk Tazminatı", 575, "yan_odeme", 1]);
         const excludedAmount = "Hesaplamaya dahil değil";
         const values = entries.map(([label, point, coefficient, multiplier]) => {
           const formula = multiplier === 95 ? "Oran × 9.500 ÷ 100 × Aylık Katsayı" : coefficient === "taban_aylik" ? "Puan × Taban Aylık Katsayısı" : coefficient === "yan_odeme" ? "Puan × Yan Ödeme Katsayısı" : "Puan × Aylık Katsayı";
@@ -3637,7 +3706,7 @@ Bölge Tazminatı kapsamında değil</div>
           "İş Güçlüğü": ["657 sayılı Kanun, md. 152/I-a", law657],
           "İş Riski": ["657 sayılı Kanun, md. 152/I-b", law657],
           "Eleman Temininde Güçlük": ["657 sayılı Kanun, md. 152/I-d", law657],
-          "Mali Sorumluluk Zammı": ["657 sayılı Kanun, md. 152/I-c", law657],
+          "Mali Sorumluluk Tazminatı": ["657 sayılı Kanun, md. 152/I-c", law657],
           "666 K.H.K. Ücret Göstergesi": ["375 sayılı KHK, ek md. 10 (666 sayılı KHK ile)", law375],
           "666 K.H.K. Tazminat Göstergesi": ["375 sayılı KHK, ek md. 10 (666 sayılı KHK ile)", law375]
         };
@@ -3677,6 +3746,40 @@ Bölge Tazminatı kapsamında değil</div>
           return wrap;
         };
         employerEntries.forEach(entry => values.push(entry));
+        let retirementIncreaseCents = 0;
+        let retirementIncreaseBreakdown = null;
+        if (criteria.retirementIncrease === "yes") {
+          const oldMonthlyIndicator = monthlyIndicators[criteria.oldPaymentDegree - 1]?.[criteria.oldPaymentStep - 1];
+          const currentEkIndicator = numericValue(ekGosterge);
+          const amountCents = points => Number.isSafeInteger(points) && monthlyCoefficient != null
+            ? Math.round(points * monthlyCoefficient * 100)
+            : null;
+          const degreeStepCents = oldMonthlyIndicator == null || monthlyIndicator == null
+            ? null
+            : amountCents(monthlyIndicator - oldMonthlyIndicator);
+          const extraIndicatorCents = currentEkIndicator == null
+            ? null
+            : amountCents(currentEkIndicator - criteria.oldPaymentEkIndicator);
+          const seniorityCents = amountCents((criteria.serviceYears - criteria.oldPaymentServiceYears) * 20);
+          const components = [degreeStepCents, extraIndicatorCents, seniorityCents];
+          const totalIncreaseCents = components.every(Number.isSafeInteger)
+            ? components.reduce((total, cents) => total + cents, 0)
+            : null;
+          retirementIncreaseCents = Number.isSafeInteger(totalIncreaseCents) ? totalIncreaseCents : null;
+          if (retirementIncreaseCents != null) {
+            retirementIncreaseBreakdown = {
+              degreeStepCents,
+              extraIndicatorCents,
+              seniorityCents
+            };
+          }
+          values.push([
+            "Artış %100 Devlet",
+            "100%",
+            "Derece/Kademe farkı + Ek Gösterge farkı + Kıdem yılı farkı",
+            retirementIncreaseCents == null ? "Hesaplanamadı: eksik veya geçersiz gösterge ya da katsayı" : formatCurrency(retirementIncreaseCents / 100)
+          ]);
+        }
         const employerIncomeLabels = ["Emeklilik İşveren Payı", "Genel Sağlık Sigortası İşveren Payı"];
         const centsOf = text => {
           if (text === "—" || text === excludedAmount) return 0;
@@ -3709,7 +3812,7 @@ Bölge Tazminatı kapsamında değil</div>
           kesinti.push({ cells: [cells[0], cells[1], cells[2], valid ? formatCurrency(amountCents / 100) : "Hesaplanamadı: " + reason], cents: valid ? (includeInTotal ? amountCents : 0) : null });
         };
         const sgkRows = is5434
-          ? [["5434 Emekli Keseneği", 16, "Emekli keseneği matrahı × %16"]].concat(criteria.retirementIncrease === "yes" ? [["5434 %100 Artış Kesintisi", 16, "Emekli keseneği × %100 artış (dayanağı doğrulanamadı)"]] : [])
+          ? [["5434 Emekli Keseneği", 16, "Emekli keseneği matrahı × %16"]]
           : [["5510 Malullük, Yaşlılık ve Ölüm İşçi Payı", 9, "Prime esas kazanç × %9"], ["5510 Genel Sağlık Sigortası İşçi Payı", 5, "Prime esas kazanç × %5"]];
         const sgkEntries = sgkRows.map(([label, percent, formula]) => ({
           cells: [label, "%" + percent, formula],
@@ -3723,12 +3826,13 @@ Bölge Tazminatı kapsamında değil</div>
         const indirimCents = !hasDisabilityIndirim ? 0 : indirimTL == null ? null : indirimTL * 100;
         const tariff = wageTaxTariff(year);
         const damgaBaseCents = gelirCents == null || aileCents == null || employerCents == null ? null : gelirCents - aileCents - employerCents;
-        const unionDuesCents = criteria.unionMember !== "yes" ? 0 : damgaBaseCents == null || deductions.unionRatePerMille == null ? null : Math.round(damgaBaseCents * deductions.unionRatePerMille / 1000);
+        const unionRatePerMille = 5;
+        const unionDuesCents = criteria.unionMember !== "yes" ? 0 : damgaBaseCents == null ? null : Math.round(damgaBaseCents * unionRatePerMille / 1000);
         const taxMatrahCents = [gelirCents, gelirVergisiIstisnaCents, sgkCents, indirimCents, unionDuesCents].includes(null) ? null : Math.max(0, gelirCents - gelirVergisiIstisnaCents - sgkCents - indirimCents - unionDuesCents);
         const gvkGross = taxMatrahCents == null || !tariff || exemption.incomeCents == null ? null : monthlyExemptionTax(deductions.taxBaseCents, taxMatrahCents, tariff);
         const gvkIstisnaCents = gvkGross == null ? null : Math.min(gvkGross, exemption.incomeCents);
         const gvkNetCents = gvkGross == null || gvkIstisnaCents == null ? null : gvkGross - gvkIstisnaCents;
-        const gvkReason = year < 2022 ? "asgari geçim indirimi dönemi" : !tariff ? "ücret vergisi tarifesi tanımlı değil" : indirimCents == null ? "engellilik indirimi tutarı tanımlı değil" : gelirCents == null ? "gelir toplamında tanımlı olmayan veya geçersiz kalem var" : exemption.incomeCents == null ? "asgari ücret istisnası verisi eksik" : criteria.unionMember === "yes" && deductions.unionRatePerMille == null ? "sendika aidat oranı girilmeli" : "eksik veya geçersiz matrah";
+        const gvkReason = year < 2022 ? "asgari geçim indirimi dönemi" : !tariff ? "ücret vergisi tarifesi tanımlı değil" : indirimCents == null ? "engellilik indirimi tutarı tanımlı değil" : gelirCents == null ? "gelir toplamında tanımlı olmayan veya geçersiz kalem var" : exemption.incomeCents == null ? "asgari ücret istisnası verisi eksik" : "eksik veya geçersiz matrah";
         addKesinti(["Gelir Vergisi", "Kümülatif tarife", gvkNetCents == null ? "Hesaplanamadı" : "Aylık matrah " + formatCurrency(taxMatrahCents / 100) + " (önceki matrah " + formatCurrency(deductions.taxBaseCents / 100) + "); hesaplanan vergi " + formatCurrency(gvkGross / 100) + " − istisna " + formatCurrency(gvkIstisnaCents / 100)], gvkNetCents, gvkReason);
         addKesinti(["Gelir Vergisi İstisnası", "Bilgi", "Vergiden düşülmüştür; kesinti toplamına ayrıca eklenmez"], gvkIstisnaCents, gvkReason, false);
         const damgaReason = year < 2022 ? "asgari geçim indirimi dönemi" : gelirCents == null ? "gelir toplamında tanımlı olmayan veya geçersiz kalem var" : "eksik veya geçersiz veri";
@@ -3741,18 +3845,18 @@ Bölge Tazminatı kapsamında değil</div>
         if (is5434) addSgkKesinti(sgkEntries[0]);
         employerEntries.forEach(([label, rate, formula, amount]) => addKesinti([label, rate, formula], centsOf(amount), "oran veya matrah doğrulanmalı"));
         sgkEntries.slice(is5434 ? 1 : 0).forEach(addSgkKesinti);
+        if (criteria.retirementIncrease === "yes") addKesinti(["Kişi Devlet %100", "2 × T", "Artış %100 Devlet toplam farkı × 2"], retirementIncreaseCents == null ? null : retirementIncreaseCents * 2, "eksik veya geçersiz gösterge ya da katsayı");
         addKesinti(["BES Kesintisi", "%" + String(deductions.besPercent).replace(".", ","), (is5434 ? "Emekli keseneği" : "PEK") + " matrahı × BES oranı; kuruş kısmı atılır"], baseCents == null ? null : Math.floor(baseCents * deductions.besPercent / 10000) * 100, "eksik veya geçersiz matrah");
-        if (criteria.unionMember === "yes") addKesinti(["Sendika Aidatı", deductions.unionRatePerMille == null ? "Girilmedi" : "‰" + String(deductions.unionRatePerMille).replace(".", ","), "Damga vergisine tabi brüt gelir × girilen binde değer ÷ 1.000 (4688 md. 25)"], unionDuesCents, "tüzük oranı girilmeli");
+        if (criteria.unionMember === "yes") addKesinti(["Sendika Aidatı", "‰" + unionRatePerMille, "Damga vergisine tabi brüt gelir × 5 ÷ 1.000 (4688 md. 25)"], unionDuesCents, "eksik veya geçersiz matrah");
         addKesinti(["Nafaka Kesintisi", "Tutar", "Girilen aylık nafaka tutarı"], deductions.alimonyCents, "");
         addKesinti(["İcra Kesintisi", "Tutar", "Girilen aylık icra tutarı"], deductions.enforcementCents, "");
-        if (criteria.kefalet) addKesinti(["Kefalet Aidatı", "100 gösterge", "100 × aylık katsayı (kuruş aşağı yuvarlanır)"], monthlyCoefficient == null ? null : Math.floor(10000 * monthlyCoefficient), "aylık katsayı tanımlı değil");
+        if (criteria.financialAllowance === "Evet") addKesinti(["Kefalet Aidatı", "100 gösterge", "100 × aylık katsayı (kuruş aşağı yuvarlanır)"], monthlyCoefficient == null ? null : Math.floor(10000 * monthlyCoefficient), "aylık katsayı tanımlı değil");
         const kesintiCents = kesinti.every(item => item.cents != null) ? kesinti.reduce((total, item) => total + item.cents, 0) : null;
         const kesintiText = kesintiCents == null ? "Hesaplanamadı: eksik veya geçersiz veri" : formatCurrency(kesintiCents / 100);
         const netText = gelirCents == null || kesintiCents == null ? "Hesaplanamadı: eksik veya geçersiz veri" : formatCurrency((gelirCents - kesintiCents) / 100);
         const law5434 = "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5434.pdf";
         Object.assign(legalBasis, {
           "5434 Emekli Keseneği": ["5434 sayılı Kanun", law5434],
-          "5434 %100 Artış Kesintisi": ["Kaynak doğrulanamadı (5434 sayılı Kanun)", law5434],
           "5510 Malullük, Yaşlılık ve Ölüm İşçi Payı": ["5510 sayılı Kanun (4/C işçi payları)", sgk4c],
           "5510 Genel Sağlık Sigortası İşçi Payı": ["5510 sayılı Kanun (4/C işçi payları)", sgk4c],
           "Gelir Vergisi": ["193 sayılı GVK", "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.193.pdf"],
@@ -3765,11 +3869,24 @@ Bölge Tazminatı kapsamında değil</div>
           "Damga Vergisi İstisnası": ["488 sayılı Damga Vergisi Kanunu (asgari ücret istisnası)", "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.488.pdf"],
           "Kefalet Aidatı": ["2489 sayılı Kefalet Kanunu", "https://www.icisleri.gov.tr/kefalet-kanunu"]
         });
+        if (criteria.retirementIncrease === "yes") Object.assign(legalBasis, {
+          "Artış %100 Devlet": ["5434 sayılı Kanun", law5434],
+          "Kişi Devlet %100": ["5434 sayılı Kanun", law5434]
+        });
         if (is5434) Object.assign(legalBasis, {
           "Emeklilik İşveren Payı": ["5434 sayılı Kanun (kurum payı)", law5434]
         });
         article.append(resultTableWrap(["Ödeme Kalemi", "Puan / Oran", "Hesaplama Formülü", "GELİRLER"], values, ["TOPLAM GELİR", gelirText]));
         article.append(resultTableWrap(["Kesinti Kalemi", "Oran / Tutar", "Hesaplama Formülü", "KESİNTİLER"], kesinti.map(item => item.cells), ["TOPLAM KESİNTİ", kesintiText]));
+        if (retirementIncreaseBreakdown) {
+          const increaseDetails = document.createElement("p");
+          increaseDetails.className = "notice";
+          increaseDetails.textContent = "Artış %100 Devlet hesaplaması: Derece/Kademe Farkı Tutarı " + formatCurrency(retirementIncreaseBreakdown.degreeStepCents / 100) +
+            " + Ek Gösterge Farkı Tutarı " + formatCurrency(retirementIncreaseBreakdown.extraIndicatorCents / 100) +
+            " + Kıdem Yılı Farkı Tutarı " + formatCurrency(retirementIncreaseBreakdown.seniorityCents / 100) +
+            " = " + formatCurrency(retirementIncreaseCents / 100);
+          article.append(increaseDetails);
+        }
         const summaryWrap = document.createElement("div");
         summaryWrap.className = "table-wrap";
         summaryWrap.innerHTML = tableMarkup(["TOPLAM GELİR", "TOPLAM KESİNTİ", "NET ÖDENEN"], ["<tr><td>" + escapeHtml(gelirText) + "</td><td>" + escapeHtml(kesintiText) + "</td><td>" + escapeHtml(netText) + "</td></tr>"]);
@@ -3797,30 +3914,49 @@ Bölge Tazminatı kapsamında değil</div>
     $("search-form").addEventListener("submit", event => {
       event.preventDefault();
       const year = $("search-year").value, month = $("search-month").value, title = $("search-title").value, education = $("search-education").value, degree = $("search-degree").value, step = $("search-step").value, retirementLaw = $("search-retirement-law").value, unionMember = $("search-union-member").value, serviceYears = $("search-service-years").value, maritalStatus = $("search-marital-status").value, spouse = $("search-spouse").value, childrenYoung = $("search-children-young").value, childrenOlder = $("search-children-older").value, province = $("search-province").value, districtId = $("search-district").value, careerTrack = $("search-career-track").value, fiveYears = $("search-five-years").value, financialAllowance = $("search-financial-allowance").value;
-      const retirementDegree = $("search-retirement-degree").value, retirementStep = $("search-retirement-step").value,       retirementIndicator = $("search-retirement-indicator").value, retirementIncrease = $("search-retirement-increase").value, kefalet = $("search-kefalet").value, languageKey = $("search-language-1").value;
+      const retirementDegree = $("search-retirement-degree").value, retirementStep = $("search-retirement-step").value,       retirementIndicator = $("search-retirement-indicator").value, retirementIncrease = $("search-retirement-increase").value, languageKey = $("search-language-1").value;
+      const oldPaymentDegree = $("search-old-degree").value, oldPaymentStep = $("search-old-step").value, oldPaymentEkIndicator = $("search-old-indicator").value, oldPaymentServiceYears = $("search-old-service-years").value;
+      const hasRetirementIncrease = retirementLaw === "5434" && retirementIncrease === "yes";
       const disabledYoung = $("search-disabled-young").value, disabledOlder = $("search-disabled-older").value, disabilitySelf = $("search-disability-self").value, disabilitySpouse = $("search-disability-spouse").value, disabledTaxChildren = [1, 2, 3].map(n => $("search-disability-child-" + n).value);
       if (!year || !/^(0[1-9]|1[0-2])$/.test(month) || !title || !education || !degree || !step || !retirementDegree || !retirementStep || (retirementLaw === "5434" && retirementIndicator === "") || (retirementLaw === "5434" && !["yes", "no"].includes(retirementIncrease)) || !["5434", "5510"].includes(retirementLaw) || !["yes", "no"].includes(unionMember) || serviceYears === "" || !["evli", "bekar", "dul"].includes(maritalStatus) || !(maritalStatus === "evli" ? ["yes", "no", "spouse_child_aid", "retired"] : ["none"]).includes(spouse) || !province || !districtId) { notify("Sorgu alanlarını doldurun.", "error"); return; }
       if (!monthlyIndicators[Number(degree) - 1]?.[Number(step) - 1] || !monthlyIndicators[Number(retirementDegree) - 1]?.[Number(retirementStep) - 1] || (retirementLaw === "5434" && (!/^\d+$/.test(retirementIndicator) || !Number.isSafeInteger(Number(retirementIndicator)))) || !/^\d+$/.test(serviceYears) || Number(serviceYears) > 25 || ![childrenYoung, childrenOlder].every(value => /^\d+$/.test(value) && Number(value) <= 10)) { notify("Geçerli derece, kademe, ek gösterge, hizmet yılı ve çocuk sayıları seçin.", "error"); return; }
+      if (hasRetirementIncrease) {
+        const oldMonthlyIndicator = monthlyIndicators[Number(oldPaymentDegree) - 1]?.[Number(oldPaymentStep) - 1];
+        const currentMonthlyIndicator = monthlyIndicators[Number(degree) - 1]?.[Number(step) - 1];
+        const currentEkParsed = ruleNumber($("search-payment-indicator").value);
+        const currentEkIndicator = currentEkParsed ? Number(currentEkParsed.units) / 1000000 : NaN;
+        if (!oldMonthlyIndicator || !/^\d+$/.test(oldPaymentEkIndicator) || !Number.isSafeInteger(Number(oldPaymentEkIndicator)) || !Number.isSafeInteger(currentEkIndicator) || !/^\d+$/.test(oldPaymentServiceYears) || Number(oldPaymentServiceYears) > 25) {
+          notify("Eski derece, kademe, ek gösterge ve kıdem yılını geçerli biçimde girin.", "error");
+          return;
+        }
+        if (Number(oldPaymentServiceYears) > Number(serviceYears)) {
+          notify("Eski kıdem yılı güncel kıdem yılından büyük olamaz.", "error");
+          return;
+        }
+        if (oldMonthlyIndicator + Number(oldPaymentEkIndicator) + Number(oldPaymentServiceYears) * 20 > currentMonthlyIndicator + currentEkIndicator + Number(serviceYears) * 20) {
+          notify("Eski ödeme göstergeleri ve kıdem toplamı güncel değerlerden büyük olamaz.", "error");
+          return;
+        }
+      }
       if (![disabledYoung, disabledOlder, ...disabledTaxChildren].every(value => /^\d+$/.test(value) && Number(value) <= 10) || ![disabilitySelf, disabilitySpouse].every(value => ["0", "1", "2", "3"].includes(value)) || Number(disabledYoung) > Number(childrenYoung) || Number(disabledOlder) > Number(childrenOlder)) { notify("Engelli çocuk sayıları ilgili yaş grubundaki çocuk sayısını aşamaz; engellilik bilgilerini kontrol edin.", "error"); return; }
       let deductions;
       try {
         deductions = {
           taxBaseCents: moneyCents("search-deduction-tax-base", "Önceki kümülatif gelir vergisi matrahı"),
           besPercent: rateValue("search-deduction-bes", "BES oranı", 100, true),
-          unionRatePerMille: unionMember === "yes" && $("search-deduction-union").value.trim() !== "" ? rateValue("search-deduction-union", "Sendika aidat oranı", 1000, true) : null,
           alimonyCents: moneyCents("search-deduction-alimony", "Nafaka kesintisi"),
           enforcementCents: moneyCents("search-deduction-enforcement", "İcra kesintisi")
         };
       } catch (error) { notify(error.message, "error"); return; }
       const district = data.districts.find(d => String(d.id) === districtId);
       const period = Number(month) <= 6 ? "01" : "07";
-      const criteria = { month, period, careerTrack, fiveYears, financialAllowance, retirementLaw, retirementDegree: Number(retirementDegree), retirementStep: Number(retirementStep), retirementIndicator: retirementLaw === "5434" ? Number(retirementIndicator) : null, unionMember, step: Number(step), serviceYears: Number(serviceYears), spouse, childrenYoung: Number(childrenYoung), childrenOlder: Number(childrenOlder), disabledYoung: Number(disabledYoung), disabledOlder: Number(disabledOlder), disabilitySelf, disabilitySpouse, disabledTaxChildren: disabledTaxChildren.map(Number), retirementIncrease: retirementLaw === "5434" ? retirementIncrease : null, language: languageKey || null, kefalet: kefalet === "yes", deductions };
+      const criteria = { month, period, careerTrack, fiveYears, financialAllowance, retirementLaw, retirementDegree: Number(retirementDegree), retirementStep: Number(retirementStep), retirementIndicator: retirementLaw === "5434" ? Number(retirementIndicator) : null, unionMember, step: Number(step), serviceYears: Number(serviceYears), spouse, childrenYoung: Number(childrenYoung), childrenOlder: Number(childrenOlder), disabledYoung: Number(disabledYoung), disabledOlder: Number(disabledOlder), disabilitySelf, disabilitySpouse, disabledTaxChildren: disabledTaxChildren.map(Number), retirementIncrease: retirementLaw === "5434" ? retirementIncrease : null, oldPaymentDegree: hasRetirementIncrease ? Number(oldPaymentDegree) : null, oldPaymentStep: hasRetirementIncrease ? Number(oldPaymentStep) : null, oldPaymentEkIndicator: hasRetirementIncrease ? Number(oldPaymentEkIndicator) : null, oldPaymentServiceYears: hasRetirementIncrease ? Number(oldPaymentServiceYears) : null, language: languageKey || null, deductions };
       renderSearchResults(searchResults({ year, title, education, degree, serviceClass: $("search-class").value, careerTrack, fiveYears, financialAllowance }), district, criteria);
       const resultsTop = $("search-results").getBoundingClientRect().top + window.scrollY;
       const headerHeight = document.querySelector(".topbar").getBoundingClientRect().height;
       window.scrollTo({ top: Math.max(0, resultsTop - headerHeight - 12), behavior: "smooth" });
     });
-    $("search-form").addEventListener("reset", () => setTimeout(() => { retirementDegreeEdited = false; retirementStepEdited = false; clearSearchResults(); $("region-summary").hidden = true; updateRetirementIndicatorField(); renderSearchOptions(); syncSpouseStatusHelp(); syncUnionRateField(); }, 0));
+    $("search-form").addEventListener("reset", () => setTimeout(() => { retirementDegreeEdited = false; retirementStepEdited = false; clearSearchResults(); $("region-summary").hidden = true; updateRetirementIndicatorField(); renderSearchOptions(); syncSpouseStatusHelp(); }, 0));
     function renderBulkSelectors() { const list = years().slice().reverse(); fillSelect("bulk-year", list, "Yıl seçiniz", list.includes(Number($("bulk-year").value)) ? $("bulk-year").value : ""); fillSelect("bulk-source", list, "Hedef yılın kayıtları", list.includes(Number($("bulk-source").value)) ? $("bulk-source").value : ""); fillSelect("copy-source", list, "Kaynak yıl seçiniz", list.includes(Number($("copy-source").value)) ? $("copy-source").value : ""); if (!$("copy-target").value) $("copy-target").value = new Date().getFullYear(); }
     function renderMultiFilterOptions(id, name, values, placeholder) {
       const filter = $(id);
@@ -4693,6 +4829,15 @@ Bölge Tazminatı kapsamında değil</div>
       outputRetirementIndicator.removeAttribute("value");
       outputRetirementIndicator.disabled = true;
       outputRetirementIndicator.required = false;
+      outputDocument.querySelector("#search-payment-indicator").value = "";
+      const outputOldPaymentFields = outputDocument.querySelector("#old-payment-fields");
+      outputOldPaymentFields.hidden = true;
+      outputOldPaymentFields.querySelectorAll("input, select").forEach(field => {
+        field.value = "";
+        field.removeAttribute("value");
+        field.disabled = true;
+        field.required = false;
+      });
       outputDocument.querySelector("#publish-public-site")?.remove();
       outputDocument.querySelector("#github-publish-form")?.remove();
       const outputAgeDialog = outputDocument.querySelector("#child-age-dialog");
@@ -4743,7 +4888,7 @@ Bölge Tazminatı kapsamında değil</div>
       const selectable = field instanceof HTMLTextAreaElement || (field instanceof HTMLInputElement && selectAllOnClickTypes.has(field.type));
       if (selectable && !field.disabled && field.selectionStart === field.selectionEnd) field.select();
     });
-    ["search-deduction-bes", "search-deduction-union"].forEach(id => $(id).addEventListener("input", event => {
+    ["search-deduction-bes"].forEach(id => $(id).addEventListener("input", event => {
       const digitsOnly = event.target.value.replace(/\D/g, "");
       if (digitsOnly === event.target.value) return;
       event.target.value = digitsOnly;
