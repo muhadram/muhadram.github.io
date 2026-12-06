@@ -46,7 +46,85 @@
     }
 
     button {
-      cursor: pointer
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease
+    }
+
+    button:not(.link-button):hover:not(:disabled) {
+      transform: translateY(-1px)
+    }
+
+    button:not(.link-button):active:not(:disabled) {
+      transform: translateY(0) scale(.98)
+    }
+
+    button:focus-visible {
+      outline: 3px solid #197d7866;
+      outline-offset: 2px
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .58
+    }
+
+    .guided-button {
+      position: relative;
+      display: inline-flex;
+      align-items: center
+    }
+
+    .guided-button[hidden],
+    .action-hand[hidden] {
+      display: none !important
+    }
+
+    .action-hand {
+      position: absolute;
+      z-index: 3;
+      right: -9px;
+      bottom: -16px;
+      font-size: 25px;
+      line-height: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px #17212b55);
+      animation: hand-tap 10s ease-in-out infinite
+    }
+
+    @keyframes hand-tap {
+      0%, 3.5%, 50%, 100% {
+        opacity: 0;
+        transform: translate(0, 0) scale(1)
+      }
+
+      7%, 10%, 19%, 28%, 44% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1)
+      }
+
+      13%, 22%, 31% {
+        opacity: 1;
+        transform: translate(-6px, -6px) scale(.85)
+      }
+
+      16%, 25%, 34% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1)
+      }
+    }
+
+    @keyframes hand-fade {
+      0% {
+        opacity: 0
+      }
+
+      10%, 44% {
+        opacity: 1
+      }
+
+      50%, 100% {
+        opacity: 0
+      }
     }
 
     h1,
@@ -172,6 +250,35 @@
       color: #392d08
     }
 
+    #site-navigation .navbtn[data-page="home"] {
+      position: relative;
+      overflow: hidden;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(99, 102, 241, .3);
+      transition: transform .3s ease, box-shadow .3s ease
+    }
+
+    #site-navigation .navbtn[data-page="home"]:hover {
+      color: #ffffff;
+      box-shadow: 0 14px 25px rgba(99, 102, 241, .45);
+      transform: translateY(-3px)
+    }
+
+    #site-navigation .navbtn[data-page="home"]::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4), transparent);
+      transform: skewX(-25deg);
+      pointer-events: none;
+      animation: parlama 3s infinite
+    }
+
     .nav-icon {
       width: 21px;
       text-align: center;
@@ -213,6 +320,187 @@
       font-size: 21px
     }
 
+    .topbar .welcome-title-slot-active {
+      flex: 0 0 calc(38ch + 3px);
+      width: calc(38ch + 3px);
+      min-width: 0;
+      font-family: monospace;
+      font-size: clamp(14px, 1.6vw, 21px)
+    }
+
+    .topbar h1.welcome-typing {
+      display: inline-block;
+      width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid #2563eb;
+      font-size: 1em;
+      animation: welcome-typing 3s steps(38, end) forwards, welcome-caret .75s step-end 4 forwards
+    }
+
+    @keyframes welcome-typing {
+      to {
+        width: calc(38ch + 3px)
+      }
+    }
+
+    @keyframes welcome-caret {
+      0%, 49% {
+        border-color: #2563eb
+      }
+
+      50%, 100% {
+        border-color: transparent
+      }
+    }
+
+    #search-submit.btn-gradient,
+    #clear-search.btn-gradient {
+      position: relative;
+      display: inline-block;
+      padding: 15px 36px;
+      overflow: hidden;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      color: #ffffff;
+      font-family: sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(99, 102, 241, .3);
+      transition: transform .3s ease, box-shadow .3s ease
+    }
+
+    #search-submit.btn-gradient:hover,
+    #clear-search.btn-gradient:hover {
+      box-shadow: 0 14px 25px rgba(99, 102, 241, .45);
+      transform: translateY(-3px)
+    }
+
+    #search-submit.btn-gradient::before,
+    #clear-search.btn-gradient::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4), transparent);
+      transform: skewX(-25deg);
+      pointer-events: none;
+      animation: parlama 3s infinite
+    }
+
+    #download-payroll-pdf.bordro-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, .25);
+      transition: transform .2s ease, box-shadow .2s ease, background .3s ease
+    }
+
+    #download-payroll-pdf.bordro-pdf-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, .35)
+    }
+
+    #download-payroll-pdf.bordro-pdf-btn:active:not(:disabled) {
+      transform: translateY(0)
+    }
+
+    .pdf-ikon-kutu {
+      position: relative;
+      display: inline-block;
+      width: 20px;
+      height: 20px
+    }
+
+    .ok-hareket,
+    .tepsi-sabit {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .ok-hareket {
+      animation: bordroOkAnim 1.5s infinite ease-in-out
+    }
+
+    @keyframes bordroOkAnim {
+      0%, 100% {
+        transform: translateY(-2px)
+      }
+
+      50% {
+        transform: translateY(3px)
+      }
+    }
+
+    #download-payroll-pdf.bordro-pdf-btn.onaylandi {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, .25)
+    }
+
+    #download-payroll-pdf.bordro-pdf-btn.onaylandi:hover:not(:disabled) {
+      box-shadow: 0 6px 16px rgba(5, 150, 105, .35)
+    }
+
+    @keyframes parlama {
+      0% {
+        left: -100%
+      }
+
+      40%, 100% {
+        left: 200%
+      }
+    }
+
+    #fill-search-test,
+    .btn.topbar-toggle {
+      background: #e11d48;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, .3);
+      animation: test-button-shake 3.5s infinite
+    }
+
+    #fill-search-test:hover:not(:disabled),
+    #fill-search-test:active:not(:disabled),
+    .btn.topbar-toggle:hover:not(:disabled),
+    .btn.topbar-toggle:active:not(:disabled) {
+      animation: none
+    }
+
+    @keyframes test-button-shake {
+      0%, 75%, 100% {
+        transform: rotate(0deg) scale(1)
+      }
+
+      80% {
+        transform: rotate(-4deg) scale(1.04)
+      }
+
+      85% {
+        transform: rotate(4deg) scale(1.04)
+      }
+
+      90% {
+        transform: rotate(-3deg) scale(1.02)
+      }
+
+      95% {
+        transform: rotate(3deg) scale(1.02)
+      }
+    }
+
     .topbar p {
       margin: 3px 0 0;
       color: var(--muted);
@@ -236,8 +524,28 @@
       align-items: center
     }
 
-    .topbar-tools .pill {
+    .topbar-tools .sayac-kutu {
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: #334155;
+      color: #ffffff;
+      text-align: center;
       white-space: nowrap
+    }
+
+    .topbar-tools .sayi {
+      color: #38bdf8;
+      font-size: clamp(22px, 2vw, 30px);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums
+    }
+
+    .topbar-tools .sayac-kutu p {
+      margin: 4px 0 0;
+      color: #ffffff;
+      font-size: 11px;
+      line-height: 1.1
     }
 
     .content {
@@ -586,50 +894,95 @@
       justify-content: center;
       gap: 7px;
       border: 1px solid transparent;
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 9px 14px;
       font-weight: 700;
-      font-size: 13px
+      font-size: 13px;
+      letter-spacing: .01em;
+      background: linear-gradient(135deg, var(--turquoise), var(--turquoise-dark));
+      color: #fff;
+      box-shadow: 0 2px 5px #17212b12
     }
 
-    .btn-primary {
-      background: var(--turquoise);
-      color: white
+    .btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 7px 15px #17212b20
     }
 
-    .btn-primary:hover {
-      background: var(--turquoise-dark)
-    }
-
-    .btn-test {
-      background: var(--green);
-      color: white
-    }
-
-    .btn-test:hover {
-      background: #12563c
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #392d08
-    }
-
-    .btn-ghost {
-      background: white;
-      border-color: var(--line);
-      color: var(--wine-2)
-    }
-
-    .btn-danger {
-      background: #fff;
-      color: var(--error);
-      border-color: #f0cfcc
+    .btn:not(:disabled):active {
+      transform: translateY(0) scale(.98);
+      filter: brightness(.96);
+      box-shadow: 0 2px 4px #17212b18
     }
 
     .btn-small {
       padding: 6px 9px;
       font-size: 12px
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button {
+        transition: none
+      }
+
+      .action-hand {
+        animation: hand-fade 10s linear infinite
+      }
+
+      .topbar h1.welcome-typing {
+        width: auto;
+        overflow: visible;
+        border-right: 0;
+        animation: none
+      }
+
+      #fill-search-test,
+      .btn.topbar-toggle {
+        animation: none
+      }
+
+      #search-submit.btn-gradient,
+      #clear-search.btn-gradient {
+        transition: none
+      }
+
+      #search-submit.btn-gradient::before,
+      #clear-search.btn-gradient::before {
+        animation: none
+      }
+
+      #search-submit.btn-gradient:hover,
+      #clear-search.btn-gradient:hover {
+        transform: none
+      }
+
+      #site-navigation .navbtn[data-page="home"] {
+        transition: none
+      }
+
+      #site-navigation .navbtn[data-page="home"]::before {
+        animation: none
+      }
+
+      #site-navigation .navbtn[data-page="home"]:hover {
+        transform: none
+      }
+
+      #download-payroll-pdf.bordro-pdf-btn {
+        transition: none
+      }
+
+      #download-payroll-pdf .ok-hareket {
+        animation: none
+      }
+
+      button:not(.link-button):hover:not(:disabled),
+      button:not(.link-button):active:not(:disabled),
+      .btn:not(:disabled):hover,
+      .btn:not(:disabled):active {
+        transform: none
+      }
     }
 
     #income-tax-cancel[hidden] {
@@ -1204,7 +1557,7 @@
         padding: 8px 28px
       }
 
-      body:has(#page-home.active) .topbar p {
+      body:has(#page-home.active) #page-subtitle {
         display: none
       }
 
@@ -2160,7 +2513,7 @@
         font-size: 17px
       }
 
-      .topbar p {
+      #page-subtitle {
         display: none
       }
 
@@ -2377,19 +2730,33 @@
     <main>
       <header class="topbar">
         <button class="btn btn-ghost topbar-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="site-navigation" title="Menüyü aç">☰</button>
-        <div>
-          <h1 id="page-title">Bordro Bilgi Sistemi</h1>
+        <div class="form-actions search-actions" id="search-actions">
+          <span class="guided-button" id="search-submit-guide"><button class="btn btn-primary btn-gradient" id="search-submit" type="submit" form="search-form">Sonuçları Getir</button><span class="action-hand" aria-hidden="true" hidden="">👆</span></span>
+          <button class="btn btn-gradient" type="reset" form="search-form" id="clear-search">Temizle</button>
+          <button class="btn btn-test" type="button" form="search-form" id="fill-search-test">Test</button>
+          <span class="guided-button" id="payroll-pdf-guide">
+            <button class="btn btn-ghost bordro-pdf-btn" id="download-payroll-pdf" type="button">
+              <span class="pdf-ikon-kutu" aria-hidden="true">
+                <svg class="ok-hareket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M12 4v11m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <svg class="tepsi-sabit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span class="btn-metin" aria-live="polite" aria-atomic="true">Bordro PDF indir</span>
+            </button>
+            <span class="action-hand" aria-hidden="true">👆</span>
+          </span>
+        </div>
+        <div id="page-title-slot" class="">
+          <h1 id="page-title" class="">Bordro Bilgi Sistemine Hoş Geldiniz...</h1>
           <p id="page-subtitle">Bordro bilgilerini ve puanları sorgulayın.</p>
         </div>
-        <div class="form-actions search-actions" id="search-actions">
-          <button class="btn btn-primary" type="submit" form="search-form">Sonuçları getir →</button>
-          <button class="btn btn-ghost" type="reset" form="search-form" id="clear-search">Temizle</button>
-          <button class="btn btn-test" type="button" form="search-form" id="fill-search-test">Test</button>
-        </div>
         <div class="topbar-tools">
-          <span class="pill" id="record-count">5.692 kayıt</span>
-          <span class="pill" id="stat-years">5 yıl</span>
-          <span class="pill" id="stat-titles">55 ünvan</span>
+          <div class="sayac-kutu" id="record-count"><div class="sayi" data-hedef="5692">5.692</div><p>Kayıt</p></div>
+          <div class="sayac-kutu" id="stat-years"><div class="sayi" data-hedef="5">5</div><p>Yıl</p></div>
+          <div class="sayac-kutu" id="stat-titles"><div class="sayi" data-hedef="55">55</div><p>Ünvan</p></div>
         </div>
       </header>
       <div class="content">
@@ -2464,13 +2831,13 @@ Bölge Tazminatı kapsamında değil</div>
                     <option value="2100">2100</option><option value="2200">2200</option><option value="2300">2300</option><option value="2800">2800</option><option value="2900">2900</option><option value="3000">3000</option><option value="3600">3600</option><option value="4000">4000</option><option value="4200">4200</option><option value="4400">4400</option><option value="4600">4600</option><option value="4800">4800</option><option value="5400">5400</option><option value="5800">5800</option><option value="5900">5900</option><option value="6400">6400</option><option value="7000">7000</option><option value="7600">7600</option><option value="7800">7800</option><option value="8000">8000</option><option value="9000">9000</option>
                   </select></label>
                 <div id="old-payment-fields" class="search-fields search-group-fields" hidden="">
-                  <label class="field compact-field"><span>Eski Ödemeye<br>Esas Derece <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-degree" class="placeholder-option" disabled="">
+                  <label class="field compact-field"><span>Eski Ödemeye<br>Esas Derece <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-degree" disabled="" class="placeholder-option">
                     <option value="" selected="">Seçiniz</option>
                     <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option>
                   </select></label>
                   <label class="field compact-field"><span>Eski Ödemeye<br>Esas Kademe <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-step" disabled="" title="Önce eski ödemeye esas derece seçiniz" class="placeholder-option"><option value="">Önce derece seçiniz</option></select></label>
-                  <label class="field compact-field"><span>Eski Ödemeye<br>Esas Ek Gösterge <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-indicator" class="placeholder-option" disabled=""><option value="" selected="">Seçiniz</option><option value="0">0</option><option value="450">450</option><option value="500">500</option><option value="600">600</option><option value="650">650</option><option value="800">800</option><option value="850">850</option><option value="900">900</option><option value="950">950</option><option value="1100">1100</option><option value="1150">1150</option><option value="1200">1200</option><option value="1250">1250</option><option value="1300">1300</option><option value="1400">1400</option><option value="1450">1450</option><option value="1500">1500</option><option value="1550">1550</option><option value="1600">1600</option><option value="1700">1700</option><option value="1750">1750</option><option value="1800">1800</option><option value="1900">1900</option><option value="2100">2100</option><option value="2200">2200</option><option value="2300">2300</option><option value="2800">2800</option><option value="2900">2900</option><option value="3000">3000</option><option value="3600">3600</option><option value="4000">4000</option><option value="4200">4200</option><option value="4400">4400</option><option value="4600">4600</option><option value="4800">4800</option><option value="5400">5400</option><option value="5800">5800</option><option value="5900">5900</option><option value="6400">6400</option><option value="7000">7000</option><option value="7600">7600</option><option value="7800">7800</option><option value="8000">8000</option><option value="9000">9000</option></select></label>
-                  <label class="field compact-field"><span>Eski Kıdem<br>Yılı <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-service-years" class="placeholder-option" disabled=""><option value="">Kıdem yılı seçiniz</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25 yıl ve üzeri</option></select></label>
+                  <label class="field compact-field"><span>Eski Ödemeye<br>Esas Ek Gösterge <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-indicator" disabled="" class="placeholder-option"><option value="" selected="">Seçiniz</option><option value="0">0</option><option value="450">450</option><option value="500">500</option><option value="600">600</option><option value="650">650</option><option value="800">800</option><option value="850">850</option><option value="900">900</option><option value="950">950</option><option value="1100">1100</option><option value="1150">1150</option><option value="1200">1200</option><option value="1250">1250</option><option value="1300">1300</option><option value="1400">1400</option><option value="1450">1450</option><option value="1500">1500</option><option value="1550">1550</option><option value="1600">1600</option><option value="1700">1700</option><option value="1750">1750</option><option value="1800">1800</option><option value="1900">1900</option><option value="2100">2100</option><option value="2200">2200</option><option value="2300">2300</option><option value="2800">2800</option><option value="2900">2900</option><option value="3000">3000</option><option value="3600">3600</option><option value="4000">4000</option><option value="4200">4200</option><option value="4400">4400</option><option value="4600">4600</option><option value="4800">4800</option><option value="5400">5400</option><option value="5800">5800</option><option value="5900">5900</option><option value="6400">6400</option><option value="7000">7000</option><option value="7600">7600</option><option value="7800">7800</option><option value="8000">8000</option><option value="9000">9000</option></select></label>
+                  <label class="field compact-field"><span>Eski Kıdem<br>Yılı <span class="required-mark" aria-hidden="true">*</span></span><select id="search-old-service-years" disabled="" class="placeholder-option"><option value="">Kıdem yılı seçiniz</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25 yıl ve üzeri</option></select></label>
                 </div>
                   </div>
                 </section>
@@ -3042,7 +3409,7 @@ Bölge Tazminatı kapsamında değil</div>
       [515, 520, 525, 530, 535, 540, 545, 550, 555],
       [500, 505, 510, 515, 520, 525, 530, 535, 540]
     ];
-    const pageInfo = { home: ["Bordro Bilgi Sistemi", "Bordro bilgilerini ve puanları sorgulayın."], bulk: ["Toplu Puan Güncelleme", "Çok sayıda bordro kaydının puanlarını düzenleyin."], scores: ["Veri Güncelle", "Yeni kayıt ekleyin veya kayıt puanlarını düzenleyin."], admin: ["Veri Yönetimi", "Excel/CSV aktarımı ve katsayı yönetimi."], backup: ["Yedekleme", "Verilerinizi dışa aktarın veya geri yükleyin."] };
+    const pageInfo = { home: ["Bordro Bilgi Sistemine Hoş Geldiniz...", "Bordro bilgilerini ve puanları sorgulayın."], bulk: ["Toplu Puan Güncelleme", "Çok sayıda bordro kaydının puanlarını düzenleyin."], scores: ["Veri Güncelle", "Yeni kayıt ekleyin veya kayıt puanlarını düzenleyin."], admin: ["Veri Yönetimi", "Excel/CSV aktarımı ve katsayı yönetimi."], backup: ["Yedekleme", "Verilerinizi dışa aktarın veya geri yükleyin."] };
     let data = null;
     let searchLocation = { province: "50", district: "1543" };
     const $ = id => document.getElementById(id);
@@ -3053,10 +3420,33 @@ Bölge Tazminatı kapsamında değil</div>
     function unique(field, year) { return [...new Set(data.records.filter(r => !year || Number(r.yil) === Number(year)).map(r => String(r[field] ?? "")).filter(Boolean))].sort(compareTr); }
     function mergeMissingSeedRecords(seedRecords) { const recordKey = record => JSON.stringify([Number(record.yil), ...keyFields.map(field => String(record[field] ?? ""))]); const recordKeys = new Set(data.records.map(recordKey)); const ids = new Set(data.records.map(record => Number(record.id)).filter(Number.isInteger)); let nextId = Math.max(0, ...ids) + 1; let added = 0; seedRecords.forEach(record => { const key = recordKey(record); if (recordKeys.has(key)) return; const copy = { ...record }; if (!Number.isInteger(Number(copy.id)) || ids.has(Number(copy.id))) copy.id = nextId++; ids.add(Number(copy.id)); recordKeys.add(key); data.records.push(copy); added++; }); return added; }
     function fillSelect(id, values, placeholder, selected = "") { const el = $(id); if (!el) return; el.replaceChildren(new Option(placeholder, "")); values.forEach(v => el.add(new Option(String(v), String(v)))); if (values.some(v => String(v) === String(selected))) el.value = String(selected); }
+    const counterTimeouts = new WeakMap();
+    function animateCounter(id, target) {
+      const number = $(id).querySelector(".sayi");
+      if (!number) return;
+      const goal = Math.max(0, Math.floor(Number(target) || 0));
+      const previousTimeout = counterTimeouts.get(number);
+      if (previousTimeout) clearTimeout(previousTimeout);
+      number.dataset.hedef = String(goal);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || goal === 0) {
+        number.textContent = goal.toLocaleString("tr-TR");
+        return;
+      }
+      let current = 0;
+      const increment = Math.ceil(goal / 80);
+      const update = () => {
+        current = Math.min(goal, current + increment);
+        number.textContent = current.toLocaleString("tr-TR");
+        if (current < goal) counterTimeouts.set(number, setTimeout(update, 20));
+        else counterTimeouts.delete(number);
+      };
+      number.textContent = "0";
+      update();
+    }
     function updateStats() {
-      $("record-count").textContent = data.records.length.toLocaleString("tr-TR") + " kayıt";
-      $("stat-years").textContent = years().length.toLocaleString("tr-TR") + " yıl";
-      $("stat-titles").textContent = unique("unvan").length.toLocaleString("tr-TR") + " ünvan";
+      animateCounter("record-count", data.records.length);
+      animateCounter("stat-years", years().length);
+      animateCounter("stat-titles", unique("unvan").length);
     }
     function saveData(message = "Değişiklikler kaydedildi.") { 
       try { 
@@ -3073,7 +3463,7 @@ Bölge Tazminatı kapsamında değil</div>
     }
     function loadSeed() { const encoded = $("seed-data").textContent.trim(); const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0)); if (!("DecompressionStream" in window)) throw new Error("Bu tarayıcı sıkıştırılmış başlangıç verisini açamıyor. Güncel Chrome, Edge veya Firefox kullanın."); return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json(); }
     async function initialize() { try { const embeddedData = $("public-data"); const saved = localStorage.getItem(STORAGE_KEY); if (embeddedData) { data = JSON.parse(embeddedData.textContent); localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } else if (saved) { const parsed = JSON.parse(saved); if (!parsed || !Array.isArray(parsed.records) || !Array.isArray(parsed.provinces) || !Array.isArray(parsed.districts) || !parsed.configs) throw new Error("Tarayıcıdaki kayıt biçimi geçersiz. JSON yedeğini yükleyin."); data = parsed; const missing = mergeMissingSeedRecords((await loadSeed()).records); if (missing) localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } else { data = await loadSeed(); localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } if (!data || !Array.isArray(data.records) || !Array.isArray(data.provinces) || !Array.isArray(data.districts) || !data.configs) throw new Error("Başlangıç verisi geçersiz."); if (!Array.isArray(data.configs.toplu_sozlesme_ikramiyesi)) data.configs.toplu_sozlesme_ikramiyesi = []; loadSearchLocation(); refreshAll(); updateStats(); fillAdminSelectors(); renderConfigs(); $("storage-info").textContent = "Kayıtlar bu tarayıcının yerel depolamasında tutuluyor."; } catch (error) { console.error(error); $("record-count").textContent = "Veri yüklenemedi"; notify(error.message || "Başlangıç verisi yüklenemedi.", "error"); } }
-    function showPage(name) { document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === "page-" + name)); document.querySelectorAll(".navbtn").forEach(el => el.classList.toggle("active", el.dataset.page === name)); $("search-actions").hidden = name !== "home"; $("page-title").textContent = pageInfo[name][0]; $("page-subtitle").textContent = pageInfo[name][1]; if (name === "bulk") renderBulk(); if (name === "scores") renderScores(); if (name === "admin") renderConfigs(); }
+    function showPage(name) { document.querySelectorAll(".page").forEach(el => el.classList.toggle("active", el.id === "page-" + name)); document.querySelectorAll(".navbtn").forEach(el => el.classList.toggle("active", el.dataset.page === name)); $("search-actions").hidden = name !== "home"; $("page-title-slot").classList.toggle("welcome-title-slot-active", name === "home"); $("page-title").classList.toggle("welcome-typing", name === "home"); $("page-title").textContent = pageInfo[name][0]; $("page-subtitle").textContent = pageInfo[name][1]; if (name === "bulk") renderBulk(); if (name === "scores") renderScores(); if (name === "admin") renderConfigs(); }
     function setSidebarOpen(open, restoreFocus = true) {
       document.querySelector(".app").classList.toggle("sidebar-collapsed", !open);
       const toggle = document.querySelector(".topbar-toggle");
@@ -3202,6 +3592,7 @@ Bölge Tazminatı kapsamında değil</div>
     updateRetirementIndicatorField();
     $("search-title").addEventListener("change", updateServiceClass);
     $("search-form").addEventListener("change", () => { clearSearchResults(); syncSearchPlaceholders(); });
+    $("search-form").addEventListener("input", clearSearchResults);
     function syncChildFields() {
       const marital = $("search-marital-status").value, childless = !["evli", "dul"].includes(marital);
       ["search-children-young", "search-children-older", "search-disabled-young", "search-disabled-older", "search-disability-child-1", "search-disability-child-2", "search-disability-child-3"].forEach(id => {
@@ -3297,7 +3688,6 @@ Bölge Tazminatı kapsamında değil</div>
       ["search-deduction-tax-base", "search-deduction-alimony", "search-deduction-enforcement"].forEach(id => { $(id).value = "0,00"; });
       $("search-deduction-bes").value = "0";
       if (Number($("search-disabled-older").value) > 3) notify("72 ay üzeri engelli çocuk sayısı, test için seçilen çocuk sayısını aşıyor; lütfen düzeltin.", "error");
-      else notify("Test için emekliye esas ek gösterge 2800 seçildi; gerçek değer için bordro veya SGK kaydınızı kontrol edin.", "info");
     });
     const childAgeDialog = $("child-age-dialog"), childAgeForm = $("child-age-form"), childAgeResult = $("child-age-result");
     const childCalendar = $("child-calendar"), childCalendarMonth = $("child-calendar-month"), childCalendarYear = $("child-calendar-year"), childCalendarGrid = $("child-calendar-grid");
@@ -3461,7 +3851,20 @@ Bölge Tazminatı kapsamında değil</div>
       if (year && month && (Number(year) !== payroll.year || Number(month) !== payroll.month)) result += " Dikkat: Bu ay, sorguda seçili yıl ve aydan farklıdır.";
       childAgeResult.textContent = "Çocuk bugün " + age.months + " ay " + age.days + " günlük. " + result + " Bu hesaplama yalnızca yaş grubunu gösterir; diğer yardım koşulları ayrıca değerlendirilmelidir.";
     });
-    function clearSearchResults() { $("search-results").hidden = true; $("result-count").textContent = ""; $("results").replaceChildren(); }
+    function updateGuidedButtonState() {
+      const hasResults = !$("search-results").hidden && Boolean($("results").querySelector(".result-card"));
+      const formReady = $("search-form").checkValidity();
+      $("search-submit-guide").querySelector(".action-hand").hidden = !formReady || hasResults;
+      $("payroll-pdf-guide").hidden = !hasResults;
+      $("download-payroll-pdf").disabled = !hasResults;
+      $("payroll-pdf-guide").querySelector(".action-hand").hidden = !hasResults;
+    }
+    function clearSearchResults() {
+      $("search-results").hidden = true;
+      $("result-count").textContent = "";
+      $("results").replaceChildren();
+      updateGuidedButtonState();
+    }
     $("search-province").addEventListener("change", () => { clearSearchResults(); searchLocation.province = $("search-province").value; searchLocation.district = ""; renderDistrictOptions(); saveSearchLocation(); updateRegionSummary(); refreshLocationCompensation(); });
     $("search-district").addEventListener("change", () => { clearSearchResults(); saveSearchLocation(); syncSearchPlaceholders(); updateRegionSummary(); refreshLocationCompensation(); });
     function updateRegionSummary() { const district = data.districts.find(item => String(item.id) === $("search-district").value); const province = data.provinces.find(item => String(item.id) === $("search-province").value); const box = $("region-summary"); if (!district || !province) { box.hidden = true; return; } const location = province.ad.toLocaleUpperCase("tr-TR") + " / " + district.ad.toLocaleUpperCase("tr-TR"); box.hidden = false; box.dataset.covered = district.grup ? "true" : "false"; box.textContent = location + "\n" + (district.grup ?  + district.grup + ". Bölge" : "Bölge Tazminatı kapsamında değil"); }
@@ -3546,6 +3949,7 @@ Bölge Tazminatı kapsamında değil</div>
       container.replaceChildren();
       if (!rows.length) {
         container.innerHTML = '<div class="empty">Bu kriterlerle eşleşen kayıt bulunamadı.</div>';
+        updateGuidedButtonState();
         return;
       }
       rows.forEach(row => {
@@ -3829,6 +4233,15 @@ Bölge Tazminatı kapsamında değil</div>
         const unionRatePerMille = 5;
         const unionDuesCents = criteria.unionMember !== "yes" ? 0 : damgaBaseCents == null ? null : Math.round(damgaBaseCents * unionRatePerMille / 1000);
         const taxMatrahCents = [gelirCents, gelirVergisiIstisnaCents, sgkCents, indirimCents, unionDuesCents].includes(null) ? null : Math.max(0, gelirCents - gelirVergisiIstisnaCents - sgkCents - indirimCents - unionDuesCents);
+        const cumulativeTaxBaseCents = taxMatrahCents == null ? null : deductions.taxBaseCents + taxMatrahCents;
+        const reportAmount = cents => Number.isSafeInteger(cents) ? formatCurrency(cents / 100) : "Hesaplanamadı";
+        Object.assign(article.dataset, {
+          reportMonthlyTaxBase: reportAmount(taxMatrahCents),
+          reportCumulativeTaxBase: reportAmount(cumulativeTaxBaseCents),
+          reportSgkBase: reportAmount(baseCents),
+          reportIncomeTaxExemption: reportAmount(exemption.incomeCents),
+          reportStampTaxExemption: reportAmount(exemption.stampCents)
+        });
         const gvkGross = taxMatrahCents == null || !tariff || exemption.incomeCents == null ? null : monthlyExemptionTax(deductions.taxBaseCents, taxMatrahCents, tariff);
         const gvkIstisnaCents = gvkGross == null ? null : Math.min(gvkGross, exemption.incomeCents);
         const gvkNetCents = gvkGross == null || gvkIstisnaCents == null ? null : gvkGross - gvkIstisnaCents;
@@ -3910,6 +4323,7 @@ Bölge Tazminatı kapsamında değil</div>
         article.append(summaryWrap);
         container.append(article);
       });
+      updateGuidedButtonState();
     }
     $("search-form").addEventListener("submit", event => {
       event.preventDefault();
@@ -4753,6 +5167,207 @@ Bölge Tazminatı kapsamında değil</div>
     async function importFile(file) { const ext = file.name.split(".").pop().toLowerCase(); let rows; if (ext === "csv") { rows = csvRows(await file.text()); } else if (["xlsx", "xls"].includes(ext)) { if (!window.XLSX) throw new Error("Excel kitaplığı yüklenemedi. İnternet bağlantısını açın veya dosyayı CSV olarak kaydedin."); const book = XLSX.read(await file.arrayBuffer(), { type: "array" }); if (!book.SheetNames.length) throw new Error("Excel dosyasında sayfa bulunamadı."); rows = XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]], { header: 1, raw: false, defval: "" }); } else throw new Error("Yalnızca .xlsx, .xls veya .csv dosyaları aktarılabilir."); if (!rows.length) throw new Error("Dosyada aktarılacak satır bulunamadı."); const headers = rows[0].map(normalizeHeader), index = {}; headers.forEach((h, i) => index[h] = i); for (const field of importFields) if (index[field] === undefined) throw new Error("Eksik sütun: " + field); const parsed = []; for (let i = 1; i < rows.length; i++) { const vals = rows[i]; const get = f => String(vals[index[f]] ?? "").trim(); const yearText = get("yil"); if (!yearText) continue; const yearNumber = Number(yearText.replace(",", ".")); if (!Number.isInteger(yearNumber) || yearNumber < 1 || yearNumber > 9999) throw new Error((i + 1) + ". satırda yıl geçersiz."); const item = { yil: yearNumber }; keyFields.forEach(k => item[k] = get(k)); if (keyFields.some(k => !item[k])) throw new Error((i + 1) + ". satırda ünvan, hizmet sınıfı, öğrenim ve derece boş bırakılamaz."); scoreFields.forEach(k => item[k] = get(k)); parsed.push(item); } if (!parsed.length) throw new Error("Aktarılabilir veri satırı bulunamadı."); const staged = structuredClone(data.records), keyOf = r => JSON.stringify([Number(r.yil), ...keyFields.map(k => String(r[k]))]), byKey = new Map(staged.map(r => [keyOf(r), r])); let id = Math.max(0, ...staged.map(r => Number(r.id) || 0)) + 1; for (const item of parsed) { const key = keyOf(item), old = byKey.get(key); if (old) Object.assign(old, item); else { const added = { ...item, id: id++ }; staged.push(added); byKey.set(key, added); } } data.records = staged; if (await saveData(parsed.length + " satır içe aktarıldı.")) { $("import-summary").textContent = parsed.length + " satır işlendi; mevcut kayıtlar güncellendi, yeni kayıtlar eklendi."; refreshAll(); } }
     $("import-data").addEventListener("click", async () => { const file = $("import-file").files[0]; if (!file) { notify("Önce bir dosya seçin.", "error"); return; } try { await importFile(file); } catch (error) { console.error(error); notify(error.message || "Dosya okunamadı; hiçbir kayıt aktarılmadı.", "error"); } });
     function download(name, content, type) { const url = URL.createObjectURL(new Blob([content], { type })), a = document.createElement("a"); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+    function payrollReportTableRows(table) {
+      return Array.from(table?.tBodies[0]?.rows || [], row => {
+        const cells = Array.from(row.cells);
+        const label = cells[0].cloneNode(true);
+        label.querySelectorAll(".result-basis").forEach(element => element.remove());
+        return [label.textContent.trim(), cells[1]?.textContent.trim() || "", cells[3]?.textContent.trim() || ""];
+      });
+    }
+    function renderPayrollReportPage(article) {
+      const scale = 8, pageWidth = 297, pageHeight = 210, margin = 4;
+      const canvas = document.createElement("canvas");
+      canvas.width = pageWidth * scale;
+      canvas.height = pageHeight * scale;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("PDF sayfası hazırlanamadı.");
+      context.scale(scale, scale);
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, pageWidth, pageHeight);
+      context.textBaseline = "middle";
+      const drawText = (value, x, y, size, color, weight, align, maxWidth, italic) => {
+        const font = (italic ? "italic " : "") + (weight || "400") + " " + size + "px Arial, sans-serif";
+        context.font = font;
+        context.fillStyle = color || "#17212b";
+        context.textAlign = align || "left";
+        let text = String(value ?? "").replace(/\s+/g, " ").trim();
+        if (maxWidth && context.measureText(text).width > maxWidth) {
+          let fontSize = size;
+          while (fontSize > 1.4 && context.measureText(text).width > maxWidth) {
+            fontSize -= 0.1;
+            context.font = (italic ? "italic " : "") + (weight || "400") + " " + fontSize + "px Arial, sans-serif";
+          }
+          if (context.measureText(text).width > maxWidth) {
+            while (text.length && context.measureText(text + "…").width > maxWidth) text = text.slice(0, -1);
+            text = text.trimEnd() + "…";
+          }
+        }
+        context.fillText(text, x, y);
+      };
+      const infoRows = Array.from(article.querySelectorAll(".result-info > div"), field => [
+        field.querySelector("small")?.textContent.trim() || "",
+        field.querySelector("strong")?.textContent.trim() || ""
+      ]);
+      const period = article.querySelector(".table-wrap table tbody tr td:first-child")?.textContent.trim();
+      if (period) infoRows.splice(1, 0, ["Ay / Katsayı Dönemi", period]);
+      infoRows.push(
+        ["Aylık Gelir Vergisi Matrahı", article.dataset.reportMonthlyTaxBase || "Hesaplanamadı"],
+        ["Yıllık Gelir Vergisi Matrahı (Kümülatif)", article.dataset.reportCumulativeTaxBase || "Hesaplanamadı"],
+        ["SGK Matrahı", article.dataset.reportSgkBase || "Hesaplanamadı"],
+        ["Gelir Vergisi İstisnası", article.dataset.reportIncomeTaxExemption || "Tanımlı değil"],
+        ["Damga Vergisi İstisnası", article.dataset.reportStampTaxExemption || "Tanımlı değil"]
+      );
+      const tables = article.querySelectorAll("table.result-values");
+      const incomeTable = tables[0], deductionTable = tables[1];
+      const incomeRows = payrollReportTableRows(incomeTable);
+      const deductionRows = payrollReportTableRows(deductionTable)
+        .filter(row => !row[0].endsWith("İstisnası"));
+      const totals = Array.from(article.querySelectorAll(".result-final tbody tr:first-child td"), cell => cell.textContent.trim());
+      const incomeTotal = incomeTable?.tFoot?.rows[0]?.cells[1]?.textContent.trim() || totals[0] || "";
+      const deductionTotal = deductionTable?.tFoot?.rows[0]?.cells[1]?.textContent.trim() || totals[1] || "";
+      const netTotal = totals[2] || "";
+      const summaryRows = [
+        ["Gelir Toplamı", "", incomeTotal, "subtotal"],
+        ["Kesinti Toplamı", "", deductionTotal, "subtotal"],
+        ["Net Ödenen", "", netTotal, "net"],
+        ["Toplam Ödenen", "", netTotal, "net"]
+      ];
+      const maxRows = Math.max(1, infoRows.length, incomeRows.length, deductionRows.length + summaryRows.length);
+      const tableTop = 4, groupHeight = 7.5, subheadHeight = 7;
+      const bodyTop = tableTop + groupHeight + subheadHeight, bottomMargin = 4;
+      const rowHeight = (pageHeight - bodyTop - bottomMargin) / maxRows;
+      const tableWidth = pageWidth - margin * 2;
+      const infoWidth = tableWidth * 0.4, incomeWidth = tableWidth * 0.3, deductionWidth = tableWidth - infoWidth - incomeWidth;
+      const infoLabelWidth = infoWidth / 2, infoValueWidth = infoWidth - infoLabelWidth;
+      const incomeLabelWidth = incomeWidth * 0.54, incomePointWidth = incomeWidth * 0.2, incomeAmountWidth = incomeWidth - incomeLabelWidth - incomePointWidth;
+      const deductionLabelWidth = deductionWidth * 0.54, deductionPointWidth = deductionWidth * 0.2, deductionAmountWidth = deductionWidth - deductionLabelWidth - deductionPointWidth;
+      const border = () => { context.strokeStyle = "#111111"; context.lineWidth = 0.28; };
+      const cell = (x, y, width, height, fill) => {
+        context.fillStyle = fill || "#ffffff";
+        context.fillRect(x, y, width, height);
+        border();
+        context.strokeRect(x, y, width, height);
+      };
+      const headerColor = "#0070c0";
+      const headerText = (value, x, y, width, height, size) => {
+        cell(x, y, width, height, headerColor);
+        drawText(value, x + width / 2, y + height / 2, size, "#ffffff", "700", "center", width - 3);
+      };
+      headerText("PERSONEL BİLGİLERİ", margin, tableTop, infoWidth, groupHeight + subheadHeight, 3.1);
+      headerText("GELİR", margin + infoWidth, tableTop, incomeWidth, groupHeight, 3.1);
+      headerText("KESİNTİ", margin + infoWidth + incomeWidth, tableTop, deductionWidth, groupHeight, 3.1);
+      const subheadY = tableTop + groupHeight;
+      headerText("ADI", margin + infoWidth, subheadY, incomeLabelWidth, subheadHeight, 2.5);
+      headerText("PUANI", margin + infoWidth + incomeLabelWidth, subheadY, incomePointWidth, subheadHeight, 2.5);
+      headerText("TUTARI", margin + infoWidth + incomeLabelWidth + incomePointWidth, subheadY, incomeAmountWidth, subheadHeight, 2.5);
+      headerText("ADI", margin + infoWidth + incomeWidth, subheadY, deductionLabelWidth, subheadHeight, 2.5);
+      headerText("PUANI", margin + infoWidth + incomeWidth + deductionLabelWidth, subheadY, deductionPointWidth, subheadHeight, 2.5);
+      headerText("TUTARI", margin + infoWidth + incomeWidth + deductionLabelWidth + deductionPointWidth, subheadY, deductionAmountWidth, subheadHeight, 2.5);
+      const bodyRow = (index, y) => {
+        const background = index % 2 === 0 ? "#f2f2f2" : "#ffffff";
+        cell(margin, y, infoLabelWidth, rowHeight, background);
+        cell(margin + infoLabelWidth, y, infoValueWidth, rowHeight, background);
+        cell(margin + infoWidth, y, incomeLabelWidth, rowHeight, background);
+        cell(margin + infoWidth + incomeLabelWidth, y, incomePointWidth, rowHeight, background);
+        cell(margin + infoWidth + incomeLabelWidth + incomePointWidth, y, incomeAmountWidth, rowHeight, background);
+        cell(margin + infoWidth + incomeWidth, y, deductionLabelWidth, rowHeight, background);
+        cell(margin + infoWidth + incomeWidth + deductionLabelWidth, y, deductionPointWidth, rowHeight, background);
+        cell(margin + infoWidth + incomeWidth + deductionLabelWidth + deductionPointWidth, y, deductionAmountWidth, rowHeight, background);
+      };
+      for (let index = 0; index < maxRows; index++) {
+        const y = bodyTop + index * rowHeight;
+        const info = infoRows[index] || ["", ""], income = incomeRows[index] || ["", "", ""];
+        const deduction = deductionRows[index] || summaryRows[index - deductionRows.length] || ["", "", ""];
+        const isSummary = Boolean(deduction[3]);
+        const fill = isSummary ? (deduction[3] === "net" ? "#002060" : "#5b9bd5") : index % 2 === 0 ? "#f2f2f2" : "#ffffff";
+        bodyRow(index, y);
+        if (isSummary) {
+          cell(margin + infoWidth + incomeWidth, y, deductionLabelWidth, rowHeight, fill);
+          cell(margin + infoWidth + incomeWidth + deductionLabelWidth, y, deductionPointWidth, rowHeight, fill);
+          cell(margin + infoWidth + incomeWidth + deductionLabelWidth + deductionPointWidth, y, deductionAmountWidth, rowHeight, fill);
+        }
+        const fontSize = Math.max(1.55, Math.min(2.55, rowHeight * 0.43));
+        drawText(info[0], margin + 1.5, y + rowHeight / 2, fontSize, "#17365d", "400", "left", infoLabelWidth - 3, true);
+        drawText(info[1], margin + infoLabelWidth + 1.5, y + rowHeight / 2, fontSize, "#111111", "400", "left", infoValueWidth - 3);
+        drawText(income[0], margin + infoWidth + 1.5, y + rowHeight / 2, fontSize, "#17365d", "400", "left", incomeLabelWidth - 3, true);
+        drawText(income[1], margin + infoWidth + incomeLabelWidth + incomePointWidth / 2, y + rowHeight / 2, fontSize, "#111111", "400", "center", incomePointWidth - 3);
+        drawText(income[2], margin + infoWidth + incomeLabelWidth + incomePointWidth + 1.5, y + rowHeight / 2, fontSize, "#111111", "400", "left", incomeAmountWidth - 3);
+        drawText(deduction[0], margin + infoWidth + incomeWidth + 1.5, y + rowHeight / 2, fontSize, isSummary ? "#ffffff" : "#17365d", isSummary ? "700" : "400", "left", deductionLabelWidth - 3, !isSummary);
+        drawText(deduction[1], margin + infoWidth + incomeWidth + deductionLabelWidth + deductionPointWidth / 2, y + rowHeight / 2, fontSize, isSummary ? "#ffffff" : "#111111", isSummary ? "700" : "400", "center", deductionPointWidth - 3);
+        drawText(deduction[2], margin + infoWidth + incomeWidth + deductionLabelWidth + deductionPointWidth + 1.5, y + rowHeight / 2, fontSize, isSummary ? "#ffffff" : "#111111", isSummary ? "700" : "400", "left", deductionAmountWidth - 3);
+      }
+      const base64 = canvas.toDataURL("image/jpeg", 0.92).split(",")[1];
+      const binary = atob(base64), image = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index++) image[index] = binary.charCodeAt(index);
+      return image;
+    }
+    function joinPdfBytes(parts) {
+      const length = parts.reduce((total, part) => total + part.length, 0), joined = new Uint8Array(length);
+      let offset = 0;
+      parts.forEach(part => { joined.set(part, offset); offset += part.length; });
+      return joined;
+    }
+    function createPayrollPdf(images) {
+      const encoder = new TextEncoder(), ascii = value => encoder.encode(value), bodies = [];
+      const pageIds = images.map((_, index) => 3 + index * 3);
+      bodies[1] = ascii("<< /Type /Catalog /Pages 2 0 R >>");
+      bodies[2] = ascii("<< /Type /Pages /Kids [" + pageIds.map(id => id + " 0 R").join(" ") + "] /Count " + images.length + " >>");
+      images.forEach((image, index) => {
+        const pageId = pageIds[index], imageId = pageId + 1, contentId = pageId + 2;
+        bodies[pageId] = ascii("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /ProcSet [/PDF /ImageC] /XObject << /Im0 " + imageId + " 0 R >> >> /Contents " + contentId + " 0 R >>");
+        bodies[imageId] = joinPdfBytes([
+          ascii("<< /Type /XObject /Subtype /Image /Width 2376 /Height 1680 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + image.length + " >>\nstream\n"),
+          image,
+          ascii("\nendstream")
+        ]);
+        const content = ascii("q\n841.89 0 0 595.28 0 0 cm\n/Im0 Do\nQ");
+        bodies[contentId] = joinPdfBytes([ascii("<< /Length " + content.length + " >>\nstream\n"), content, ascii("\nendstream")]);
+      });
+      const chunks = [ascii("%PDF-1.4\n")], offsets = [0];
+      let offset = chunks[0].length;
+      for (let id = 1; id < bodies.length; id++) {
+        offsets[id] = offset;
+        const object = joinPdfBytes([ascii(id + " 0 obj\n"), bodies[id], ascii("\nendobj\n")]);
+        chunks.push(object);
+        offset += object.length;
+      }
+      const xrefOffset = offset;
+      chunks.push(ascii("xref\n0 " + bodies.length + "\n0000000000 65535 f \n" +
+        offsets.slice(1).map(position => String(position).padStart(10, "0") + " 00000 n \n").join("") +
+        "trailer\n<< /Size " + bodies.length + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF"));
+      return joinPdfBytes(chunks);
+    }
+    const payrollPdfButton = $("download-payroll-pdf");
+    const payrollPdfButtonText = payrollPdfButton.querySelector(".btn-metin");
+    let payrollPdfButtonFeedbackTimeout;
+    payrollPdfButton.addEventListener("click", () => {
+      try {
+        const articles = Array.from($("results").querySelectorAll(".result-card"));
+        if (!articles.length) throw new Error("Önce bordro sorgusu yapın.");
+        const pdf = createPayrollPdf(articles.map(renderPayrollReportPage));
+        const firstInfo = articles[0].querySelector(".result-info");
+        const year = Array.from(firstInfo?.querySelectorAll("div") || []).find(field => field.querySelector("small")?.textContent.trim() === "Yıl")?.querySelector("strong")?.textContent.trim() || "sorgu";
+        const month = articles[0].querySelector(".table-wrap table tbody tr td:first-child")?.textContent.trim().split(/\s+/)[0].toLocaleLowerCase("tr-TR") || "donem";
+        download("maas-bordrosu-" + year + "-" + month + ".pdf", pdf, "application/pdf");
+        payrollPdfButton.classList.add("onaylandi");
+        payrollPdfButtonText.textContent = "Kaydediliyor...";
+        clearTimeout(payrollPdfButtonFeedbackTimeout);
+        payrollPdfButtonFeedbackTimeout = setTimeout(() => {
+          payrollPdfButton.classList.remove("onaylandi");
+          payrollPdfButtonText.textContent = "Bordro PDF indir";
+          payrollPdfButtonFeedbackTimeout = null;
+        }, 2500);
+        notify("Bordro PDF dosyası indirildi.");
+      } catch (error) {
+        clearTimeout(payrollPdfButtonFeedbackTimeout);
+        payrollPdfButtonFeedbackTimeout = null;
+        payrollPdfButton.classList.remove("onaylandi");
+        payrollPdfButtonText.textContent = "Bordro PDF indir";
+        console.error(error);
+        notify(error.message || "Bordro PDF dosyası oluşturulamadı.", "error");
+      }
+    });
     function toCsv(values) { return values.map(value => { const s = String(value ?? ""); return '"' + s.replace(/"/g, '""') + '"'; }).join(","); }
     $("download-template").addEventListener("click", () => { const headers = importFields.map(k => k.split("_").map(x => x[0].toUpperCase() + x.slice(1)).join("_")); const example = ["2026", "Örnek Ünvan", "GİH", "Lisans", "1", "0", "0", "0", "0", "0", "0", "0", "0"]; download("bordro_sablonu.csv", [toCsv(headers), toCsv(example)].join("\r\n"), "text/csv;charset=utf-8"); });
     $("download-excel-template").addEventListener("click", () => {
