@@ -4245,7 +4245,10 @@ Bölge Tazminatı kapsamında değil</div>
         const gvkIstisnaCents = gvkGross == null ? null : Math.min(gvkGross, exemption.incomeCents);
         const gvkNetCents = gvkGross == null || gvkIstisnaCents == null ? null : gvkGross - gvkIstisnaCents;
         const gvkReason = year < 2022 ? "asgari geçim indirimi dönemi" : !tariff ? "ücret vergisi tarifesi tanımlı değil" : indirimCents == null ? "engellilik indirimi tutarı tanımlı değil" : gelirCents == null ? "gelir toplamında tanımlı olmayan veya geçersiz kalem var" : exemption.incomeCents == null ? "asgari ücret istisnası verisi eksik" : "eksik veya geçersiz matrah";
-        addKesinti(["Gelir Vergisi", "Kümülatif tarife", gvkNetCents == null ? "Hesaplanamadı" : "Aylık matrah " + formatCurrency(taxMatrahCents / 100) + " (önceki matrah " + formatCurrency(deductions.taxBaseCents / 100) + "); hesaplanan vergi " + formatCurrency(gvkGross / 100) + " − istisna " + formatCurrency(gvkIstisnaCents / 100)], gvkNetCents, gvkReason);
+        const bracketText = cents => { const limits = tariff.limits.map(limit => Math.round(limit * 100)); let index = limits.findIndex(limit => cents < limit); if (index === -1) index = limits.length; return (index + 1) + ". vergi dilimi %" + String(tariff.rates[index]).replace(".", ","); };
+        const startBracket = gvkNetCents == null ? "" : bracketText(deductions.taxBaseCents), endBracket = gvkNetCents == null ? "" : bracketText(cumulativeTaxBaseCents);
+        const bracketInfo = gvkNetCents == null ? "" : " " + startBracket + (endBracket === startBracket ? "" : " (ay sonu: " + endBracket + ")");
+        addKesinti(["Gelir Vergisi", "Kümülatif tarife", gvkNetCents == null ? "Hesaplanamadı" : "Aylık matrah " + formatCurrency(taxMatrahCents / 100) + " Yıllık matrah " + formatCurrency(deductions.taxBaseCents / 100) + bracketInfo], gvkNetCents, gvkReason);
         addKesinti(["Gelir Vergisi İstisnası", "Bilgi", "Vergiden düşülmüştür; kesinti toplamına ayrıca eklenmez"], gvkIstisnaCents, gvkReason, false);
         const damgaReason = year < 2022 ? "asgari geçim indirimi dönemi" : gelirCents == null ? "gelir toplamında tanımlı olmayan veya geçersiz kalem var" : "eksik veya geçersiz veri";
         const damgaGrossCents = damgaBaseCents == null ? null : Math.round(damgaBaseCents * 759 / 100000);
